@@ -188,7 +188,16 @@ pre { margin: 18px 0 0; padding: 16px 18px; border-radius: 14px; background: var
 pre code { padding: 0; background: none; }
 .fig { display: block; width: 100%; max-width: 480px; margin: 34px auto 0; font-family: inherit; }
 .v10 { stroke: #c9a566; }
+.v20, .ok { stroke: #3fa86b; }
 .v30 { stroke: #1ba0d7; }
+.no { stroke: #e5484d; }
+.box { fill: var(--bg); }
+.fig.big { max-width: 560px; }
+.fig + :is(p, h2) { margin-top: 34px; }
+.blk { fill: #d8bb84; }
+.b4 { fill: #7cc79b; }
+.b3 { fill: #6cc0e6; }
+.b2 { fill: #f0907a; }
 .scroll { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 1rem; }
 th, td { padding: 13px 16px 13px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
