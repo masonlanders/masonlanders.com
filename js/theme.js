@@ -1,5 +1,5 @@
 // Runs first in <head>: blocks framing by other sites, then applies the saved light/dark choice
-// before first paint (falling back to the system setting).
+// before first paint (black and gold unless the visitor picked light).
 (function () {
   "use strict";
   // Clickjacking guard. GitHub Pages can't send X-Frame-Options or CSP frame-ancestors (and meta CSP
@@ -13,9 +13,8 @@
     return;
   }
   var KEY = "masonlanders:theme";
-  var mq = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
   function saved() { try { var v = localStorage.getItem(KEY); return v === "light" || v === "dark" ? v : ""; } catch (e) { return ""; } }
-  function current() { return saved() || (mq && mq.matches ? "dark" : "light"); }
+  function current() { return saved() || "dark"; }
   function apply() {
     var t = current();
     document.documentElement.setAttribute("data-theme", t);
@@ -30,7 +29,6 @@
   // Paper is always light.
   window.addEventListener("beforeprint", function () { document.documentElement.setAttribute("data-theme", "light"); });
   window.addEventListener("afterprint", apply);
-  if (mq && mq.addEventListener) mq.addEventListener("change", function () { if (!saved()) apply(); });
   document.addEventListener("DOMContentLoaded", function () {
     apply();
     var b = document.getElementById("theme-toggle");
