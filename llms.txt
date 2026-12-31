@@ -1,0 +1,15 @@
+# Mason Landers
+
+> Mason Landers is a network security engineer who works with Palo Alto Networks, Fortinet, SD-WAN and Azure, and builds free, open source tools for Palo Alto firewalls.
+
+## Tools
+
+- [Firewall Migration Discovery](https://fwmigration.masonlanders.com/): Questionnaire that recommends a Palo Alto design and a phased migration order.
+- [PAN-OS Advisory Check](https://paloalto.masonlanders.com/): Shows which PAN-OS security advisories apply to a firewall model and version.
+- [PAN-OS Config Audit](https://paloaudit.masonlanders.com/): Read-only audit of a Palo Alto firewall configuration.
+- [PAN-OS Red Team Check](https://paloredteam.masonlanders.com/): Tests from the network whether your own Palo Alto firewall blocks what it should.
+
+## Profiles
+
+- [LinkedIn](https://www.linkedin.com/in/mason-landers)
+- [GitHub](https://github.com/masonlanders)

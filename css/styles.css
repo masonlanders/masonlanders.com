@@ -64,7 +64,7 @@ nav a:hover { color: #fff; text-decoration: underline; text-decoration-color: va
 .tools p { font-size: .95rem; }
 .tools li > p:not([class]) { color: var(--ink-2); }
 .runs { color: var(--ink-3); margin-top: auto; padding-top: 14px; }
-.tools .runs, .fine { font-size: .87rem; }
+.tools .runs { font-size: .87rem; }
 .links { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 6px; }
 .links a { padding-block: 9px; }
 .links .open { font-weight: 700; }
@@ -85,9 +85,7 @@ dd { color: var(--ink-2); }
 .skills div { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 4px 48px; padding: 14px 0; border-top: 1px solid var(--line); }
 .skills dd { margin: 0; }
 
-/* contact */
-.contact > p:not(.cta) { color: var(--ink-2); margin-top: 12px; }
-.contact > .fine { margin-top: 40px; color: var(--ink-3); }
+footer p { padding-block: 30px; color: var(--ink-3); font-size: .9rem; }
 
 @media (max-width: 960px) {
   .rack { aspect-ratio: 1200 / 150; }
