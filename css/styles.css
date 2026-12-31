@@ -18,8 +18,8 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 h1, h2, h3 { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; text-wrap: balance; }
 h1 { font-size: clamp(3.1rem, 9vw, 6.4rem); line-height: 1; letter-spacing: -.045em; font-weight: 700; }
 h2 { font-size: clamp(2.3rem, 5.4vw, 4rem); line-height: 1.06; letter-spacing: -.035em; font-weight: 700; }
-h2 span { color: #8d7244; }
-:root[data-theme="dark"] h2 span { color: var(--champagne); }
+h2 span { color: #c2441a; }
+:root[data-theme="dark"] h2 span { color: #ff8052; }
 .wrap { max-width: 1120px; margin: 0 auto; padding-inline: max(4vw, 20px); }
 .band { padding-block: clamp(72px, 10vw, 130px); }
 .tint { background: var(--tint); }
@@ -67,14 +67,17 @@ nav a { padding-block: 13px; }
 .links a::after { content: " \203A"; }
 .runs { font-size: .88rem; opacity: .78; }
 .art { width: 100%; max-width: 440px; margin-top: auto; padding-top: 30px; box-sizing: content-box; padding-bottom: 34px; }
-.champagne .art { padding-bottom: 0; }
+.ember .art { padding-bottom: 0; }
 .velvet { background: var(--velvet); color: #fdffff; }
-.velvet .stage, .onyx .stage, .velvet .links a, .onyx .links a { color: var(--champagne); }
-.onyx { background: #000; color: #fdffff; }
-:root[data-theme="dark"] .onyx { background: #1a1a1c; }
-.silk { background: var(--silk); color: #000; }
-.champagne { background: var(--champagne); color: #000; }
-.silk .links a, .champagne .links a, .silk .stage, .champagne .stage { color: var(--velvet); }
+/* Tools use orange and charcoal: a nod to Palo Alto without copying its exact brand orange. */
+.char { background: #2b2826; color: #fff; }
+.coal { background: #131211; color: #fff; }
+.sand { background: #f4ebe4; color: #000; }
+.ember { background: #f26b3a; color: #000; }
+.char .stage, .coal .stage, .char .links a, .coal .links a { color: #ff8f66; }
+.sand .stage, .sand .links a { color: #ad3a13; }
+.ember .runs { opacity: 1; }
+:root[data-theme="dark"] .coal { background: #1c1a19; }
 
 /* about */
 .big { font-size: clamp(1.35rem, 2.6vw, 1.9rem); line-height: 1.36; letter-spacing: -.018em; font-weight: 600; margin-top: 26px; max-width: 34em; text-wrap: pretty; }
