@@ -4,6 +4,7 @@
 
 ## Tools
 
+- [All tools](https://masonlanders.com/tools/): The four tools on one page, with what each one needs and produces.
 - [Firewall Migration Discovery](https://fwmigration.masonlanders.com/): Questionnaire that recommends a Palo Alto design and a phased migration order.
 - [PAN-OS Advisory Check](https://paloalto.masonlanders.com/): Shows which PAN-OS security advisories apply to a firewall model and version.
 - [PAN-OS Config Audit](https://paloaudit.masonlanders.com/): Read-only audit of a Palo Alto firewall configuration.
