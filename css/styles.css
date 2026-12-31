@@ -60,13 +60,18 @@ nav a { padding-block: 13px; }
 .rack { margin-top: clamp(36px, 5vw, 56px); }
 .rack svg { display: block; width: 100%; }
 .tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.tools li { position: relative; display: flex; flex-direction: column; margin-inline: 7px; padding: 26px 22px 18px; background: var(--card); border-top: 5px solid #f26b3a; border-radius: 0 0 22px 22px; }
+.tools li { position: relative; display: flex; flex-direction: column; margin-inline: 7px; padding: 22px 22px 18px; background: var(--card); border-top: 5px solid #f26b3a; border-radius: 0 0 22px 22px; }
 .tools h3 { font-size: 1.4rem; line-height: 1.15; letter-spacing: -.02em; }
 .tools .name { margin: 8px 0 10px; font-weight: 600; color: var(--hot); }
 .tools li > p:not([class]) { color: var(--ink-2); }
-@media (min-width: 981px) { .tools li { display: grid; grid-row: span 6; grid-template-rows: subgrid; } }
+@media (min-width: 981px) { .tools li { display: grid; grid-row: span 7; grid-template-rows: subgrid; } }
 :root[data-theme="dark"] .tools li { background: #1f1c1a; }
 .runs { font-size: .86rem; color: var(--ink-2); margin-top: auto; padding-top: 18px; align-self: end; }
+/* what goes in, the tool's own icon, what comes out */
+.flow { margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.flow > svg { display: block; width: 100%; max-width: 300px; margin-inline: auto; font-family: inherit; }
+.flow p { display: flex; justify-content: space-between; gap: 18px; max-width: 300px; margin: 8px auto 0; font-size: .8rem; line-height: 1.3; color: var(--ink-2); }
+.flow p span:last-child { text-align: right; }
 .go { margin-top: 10px; }
 .go .pill.solid, :root[data-theme="dark"] .go .pill.solid { width: 100%; justify-content: center; background: #f26b3a; color: #000; }
 .go .pill.solid:hover, :root[data-theme="dark"] .go .pill.solid:hover { background: #ff8558; }
