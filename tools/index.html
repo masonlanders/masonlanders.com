@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" class="palo" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Palo Alto firewall tools | Mason Landers</title>
+  <meta name="description" content="Four free, open source tools for Palo Alto firewalls by Mason Landers: plan a migration, check security advisories, audit a config and test what gets through.">
+  <meta name="author" content="Mason Landers">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://masonlanders.com/tools/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://masonlanders.com/tools/">
+  <meta property="og:title" content="Free Palo Alto firewall tools">
+  <meta property="og:description" content="Four free, open source tools for Palo Alto firewalls by Mason Landers: plan a migration, check security advisories, audit a config and test what gets through.">
+  <meta property="og:site_name" content="Mason Landers">
+  <meta property="og:image" content="https://masonlanders.com/img/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="no-referrer">
+  <script src="/js/theme.js?v=__BUILD__"></script>
+  <link rel="stylesheet" href="/css/styles.css?v=__BUILD__">
+  <link rel="icon" href="/favicon.ico?v=__BUILD__" sizes="48x48">
+  <link rel="icon" href="/img/icon.svg?v=__BUILD__" type="image/svg+xml" sizes="any">
+  <link rel="icon" href="/img/icon-192.png?v=__BUILD__" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"Free Palo Alto firewall tools","url":"https://masonlanders.com/tools/","description":"Four free, open source tools for Palo Alto firewalls by Mason Landers: plan a migration, check security advisories, audit a config and test what gets through.","author":{"@type":"Person","@id":"https://masonlanders.com/#mason","name":"Mason Landers","url":"https://masonlanders.com/","jobTitle":"Network Security Engineer"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mason Landers","item":"https://masonlanders.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://masonlanders.com/tools/"}]},{"@type":"WebApplication","name":"Firewall Migration Discovery","url":"https://fwmigration.masonlanders.com/","description":"Questionnaire that recommends a Palo Alto design and a phased migration order.","applicationCategory":"SecurityApplication","operatingSystem":"Any","softwareRequirements":"Web browser","sameAs":"https://github.com/masonlanders/fwmigration","author":{"@id":"https://masonlanders.com/#mason"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"WebApplication","name":"PAN-OS Advisory Check","url":"https://paloalto.masonlanders.com/","description":"Shows which PAN-OS security advisories apply to a firewall model and version.","applicationCategory":"SecurityApplication","operatingSystem":"Any","softwareRequirements":"Web browser","sameAs":"https://github.com/masonlanders/paloalto_vuln","author":{"@id":"https://masonlanders.com/#mason"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"SoftwareApplication","name":"PAN-OS Config Audit","url":"https://paloaudit.masonlanders.com/","description":"Read-only audit of a Palo Alto firewall configuration.","applicationCategory":"SecurityApplication","operatingSystem":"Any","softwareRequirements":"Python 3.9 or newer","sameAs":"https://github.com/masonlanders/paloalto_audit","author":{"@id":"https://masonlanders.com/#mason"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"SoftwareApplication","name":"PAN-OS Red Team Check","url":"https://paloredteam.masonlanders.com/","description":"Tests from the network whether your own Palo Alto firewall blocks what it should.","applicationCategory":"SecurityApplication","operatingSystem":"Any","softwareRequirements":"Python 3.9 or newer","sameAs":"https://github.com/masonlanders/paloalto_redteam","author":{"@id":"https://masonlanders.com/#mason"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar"><div class="bar-in">
+    <a class="brand" href="/"><svg viewBox="0 0 700 575" aria-hidden="true"><path d="M268 0H418L216 441H480C600 441 660 405 700 362C670 500 590 575 470 575H0Z"/><path d="M492 127C580 127 626 160 626 215C626 290 570 324 505 324H406Z"/></svg><span>Mason Landers</span></a>
+    <nav aria-label="Sections"><a href="/tools/" aria-current="page">Tools</a><a href="/#about">About</a><a href="/guides/">Guides</a><a href="/#certifications">Certifications</a></nav>
+    <button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch color mode"><svg class="sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg><svg class="moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.5 5.5 0 0 1 6.4 2.5a5.5 5.5 0 1 0 7.1 7.1z"/></svg></button>
+  </div></header>
+  <main id="main">
+    <section class="wrap band" id="tools">
+      <h1>Four free tools.<br><span>One better firewall.</span></h1>
+      <p class="sub">Pick the question you have. All four are open source.</p>
+      <div class="rack" aria-hidden="true"><svg viewBox="0 0 1200 230">
+        <defs>
+          <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#55514d"/><stop offset=".05" stop-color="#363330"/><stop offset="1" stop-color="#1f1d1c"/></linearGradient>
+          <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9c5c0"/><stop offset="1" stop-color="#8d8883"/></linearGradient>
+          <pattern id="vent" width="12" height="20.8" patternUnits="userSpaceOnUse"><g fill="#0b0a0a"><circle cx="6" cy="5.2" r="4.3"/><circle cx="0" cy="15.6" r="4.3"/><circle cx="12" cy="15.6" r="4.3"/></g></pattern>
+          <g id="rj"><path d="M3 29V8h7V4h14v4h7v21z" fill="#0a0a0a"/><path d="M10 29v-5M13 29v-5M16 29v-5M19 29v-5M22 29v-5M25 29v-5" stroke="#d2b06a" stroke-width="1.4"/></g>
+          <g id="sfp"><rect width="46" height="28" rx="2" fill="url(#steel)"/><rect x="3" y="3" width="40" height="22" rx="1" fill="#0a0a0a"/><path d="M3 21h40" stroke="#4c4844" stroke-width="2"/></g>
+        </defs>
+        <rect x="8" y="10" width="1184" height="112" rx="5" fill="#2a2725"/><rect x="46" y="4" width="1108" height="124" rx="6" fill="url(#metal)"/>
+        <g fill="#0a0a0a"><rect x="18" y="24" width="18" height="10" rx="5"/><rect x="18" y="98" width="18" height="10" rx="5"/><rect x="1164" y="24" width="18" height="10" rx="5"/><rect x="1164" y="98" width="18" height="10" rx="5"/></g>
+        <g class="lbl" fill="#b5afa8" font-size="10" font-weight="600"><text x="80" y="39">PWR</text><text x="80" y="58">STS</text><text x="80" y="77">HA</text><text x="80" y="96">ALM</text></g>
+        <circle cx="69" cy="35.5" r="3.6" fill="#4fd07a"/><circle cx="69" cy="54.5" r="3.6" fill="#4fd07a"/><circle cx="69" cy="73.5" r="3.6" fill="#4fd07a"/><circle cx="69" cy="92.5" r="3.6" fill="#4a4643"/>
+        <rect x="126" y="30" width="38" height="72" rx="3" fill="url(#steel)"/><use href="#rj" x="128" y="33"/><use href="#rj" transform="translate(128 99) scale(1 -1)"/>
+        <rect x="180" y="38" width="14" height="56" rx="2" fill="url(#steel)"/><rect x="183" y="42" width="8" height="48" fill="#0a0a0a"/><rect x="185" y="45" width="3" height="42" fill="#e9e5e0"/>
+        <rect x="228" y="28" width="301" height="76" rx="3" fill="url(#steel)"/>
+        <use href="#rj" x="232" y="33"/><use href="#rj" transform="translate(232 99) scale(1 -1)"/>
+        <use href="#rj" x="269" y="33"/><use href="#rj" transform="translate(269 99) scale(1 -1)"/>
+        <use href="#rj" x="306" y="33"/><use href="#rj" transform="translate(306 99) scale(1 -1)"/>
+        <use href="#rj" x="343" y="33"/><use href="#rj" transform="translate(343 99) scale(1 -1)"/>
+        <use href="#rj" x="380" y="33"/><use href="#rj" transform="translate(380 99) scale(1 -1)"/>
+        <use href="#rj" x="417" y="33"/><use href="#rj" transform="translate(417 99) scale(1 -1)"/>
+        <use href="#rj" x="454" y="33"/><use href="#rj" transform="translate(454 99) scale(1 -1)"/>
+        <use href="#rj" x="491" y="33"/><use href="#rj" transform="translate(491 99) scale(1 -1)"/>
+        <use href="#sfp" x="572" y="35"/><use href="#sfp" x="572" y="69"/>
+        <use href="#sfp" x="623" y="35"/><use href="#sfp" x="623" y="69"/>
+        <use href="#sfp" x="674" y="35"/><use href="#sfp" x="674" y="69"/>
+        <use href="#sfp" x="725" y="35"/><use href="#sfp" x="725" y="69"/>
+        <use href="#sfp" x="776" y="35"/><use href="#sfp" x="776" y="69"/>
+        <use href="#sfp" x="827" y="35"/><use href="#sfp" x="827" y="69"/>
+        <g class="lbl" fill="#b5afa8" font-size="10" font-weight="600" text-anchor="middle"><text x="145" y="22">MGT</text><text x="145" y="117">CONSOLE</text><text x="187" y="30">USB</text><text x="249" y="22">1</text><text x="249" y="117">2</text><text x="286" y="22">3</text><text x="286" y="117">4</text><text x="323" y="22">5</text><text x="323" y="117">6</text><text x="360" y="22">7</text><text x="360" y="117">8</text><text x="397" y="22">9</text><text x="397" y="117">10</text><text x="434" y="22">11</text><text x="434" y="117">12</text><text x="471" y="22">13</text><text x="471" y="117">14</text><text x="508" y="22">15</text><text x="508" y="117">16</text><text x="595" y="28">17</text><text x="595" y="111">18</text><text x="646" y="28">19</text><text x="646" y="111">20</text><text x="697" y="28">21</text><text x="697" y="111">22</text><text x="748" y="28">23</text><text x="748" y="111">24</text><text x="799" y="28">25</text><text x="799" y="111">26</text><text x="850" y="28">27</text><text x="850" y="111">28</text></g>
+        <rect x="908" y="24" width="228" height="83.2" rx="4" fill="url(#vent)"/>
+        <g class="cables"><path d="M286 112C286 185 150 150 150 230M471 112C471 185 450 150 450 230M697 112C697 185 750 150 750 230M850 112C850 185 1050 150 1050 230" fill="none" stroke="#fa582d" stroke-width="8"/><rect x="276" y="74" width="20" height="26" rx="2" fill="#e9e5e0"/><path d="M276 98h20l-3 18h-14z" fill="#fa582d"/><rect x="282" y="86" width="8" height="14" fill="#b9b3ac"/><rect x="461" y="74" width="20" height="26" rx="2" fill="#e9e5e0"/><path d="M461 98h20l-3 18h-14z" fill="#fa582d"/><rect x="467" y="86" width="8" height="14" fill="#b9b3ac"/><rect x="678" y="73" width="38" height="28" rx="2" fill="#d9d5cf"/><rect x="682" y="78" width="30" height="13" rx="1" fill="#3a3633"/><path d="M686 86h22v16l-6 13h-10l-6-13z" fill="#fa582d"/><rect x="831" y="73" width="38" height="28" rx="2" fill="#d9d5cf"/><rect x="835" y="78" width="30" height="13" rx="1" fill="#3a3633"/><path d="M839 86h22v16l-6 13h-10l-6-13z" fill="#fa582d"/></g>
+      </svg></div>
+      <ul class="tools">
+        <li>
+          <div class="flow"><svg viewBox="0 0 200 84" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="13" width="44" height="15" rx="4"/><path d="M11 20.5h.1M17 20.5h.1M34 20.5h7"/><rect x="4" y="34.5" width="44" height="15" rx="4"/><path d="M11 42.0h.1M17 42.0h.1M34 42.0h7"/><rect x="4" y="56" width="44" height="15" rx="4"/><path d="M11 63.5h.1M17 63.5h.1M34 63.5h7"/><rect x="150" y="14" width="46" height="56" rx="6"/><circle cx="173" cy="26" r="4.5" fill="#fa582d" stroke="none"/><circle cx="161" cy="56" r="4.5"/><circle cx="185" cy="56" r="4.5"/><path d="M173 31v10M161 51v-10h24v10"/></g><path d="M55 42h10M135 42h8" stroke="#fa582d" stroke-width="3" stroke-linecap="round"/><svg x="70" y="12" width="60" height="60" viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="22" rx="4" fill="#fa582d"/><path d="M9 12h14M9 16h10M9 20h6" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></svg><p><span>Your firewalls today</span><span class="vh"> becomes </span><span>A design and plan</span></p></div>
+          <h2>Moving to Palo Alto?</h2>
+          <p class="name">Firewall Migration Discovery</p>
+          <p>Answer some questions and get a recommended design and migration plan.</p>
+          <p class="runs">Runs in your browser</p>
+          <p class="go"><a class="pill solid" href="https://fwmigration.masonlanders.com/" target="_blank" rel="noopener">Open the tool<span class="vh">: Firewall Migration Discovery</span></a></p>
+          <p class="links"><a href="https://github.com/masonlanders/fwmigration" target="_blank" rel="noopener">Code</a></p>
+        </li>
+        <li>
+          <div class="flow"><svg viewBox="0 0 200 84" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="27" width="46" height="30" rx="5"/><path d="M11 36h18M11 43h11M11 50h.1M17 50h.1M23 50h.1"/><circle cx="41" cy="42" r="3.5"/><circle cx="160" cy="22" r="4.5" fill="#c62f24" stroke="none"/><path d="M171 22h23"/><circle cx="160" cy="42" r="4.5" fill="#e0a52e" stroke="none"/><path d="M171 42h23"/><circle cx="160" cy="62" r="4.5" fill="#3c9a5f" stroke="none"/><path d="M171 62h23"/></g><path d="M55 42h10M135 42h8" stroke="#fa582d" stroke-width="3" stroke-linecap="round"/><svg x="70" y="12" width="60" height="60" viewBox="0 0 32 32"><path d="M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z" fill="#fa582d"/><path d="m11 16 3.5 3.5L21 13" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></svg><p><span>Model and version</span><span class="vh"> becomes </span><span>Advisories that apply</span></p></div>
+          <h2>Is my version vulnerable?</h2>
+          <p class="name">PAN-OS Advisory Check</p>
+          <p>See which security advisories apply to you and which build to upgrade to.</p>
+          <p class="runs">Runs in your browser</p>
+          <p class="go"><a class="pill solid" href="https://paloalto.masonlanders.com/" target="_blank" rel="noopener">Open the tool<span class="vh">: PAN-OS Advisory Check</span></a></p>
+          <p class="links"><a href="https://github.com/masonlanders/paloalto_vuln" target="_blank" rel="noopener">Code</a></p>
+        </li>
+        <li>
+          <div class="flow"><svg viewBox="0 0 200 84" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14h24l10 10v42a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4zM34 14v10h10"/><path d="M19 36l-6 6 6 6M31 36l6 6-6 6M27 34l-4 16"/><g transform="translate(148 0)"><path d="M10 14h24l10 10v42a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4zM34 14v10h10"/></g><text x="173" y="53" text-anchor="middle" font-size="25" font-weight="700" fill="currentColor" stroke="none">A</text></g><path d="M55 42h10M135 42h8" stroke="#fa582d" stroke-width="3" stroke-linecap="round"/><svg x="70" y="12" width="60" height="60" viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="22" rx="4" fill="#fa582d"/><path d="M20.8 14.8a6 6 0 1 1-12 0 6 6 0 0 1 12 0zM19.2 19.2l4.2 4.2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.2 15l1.9 1.9 3.4-3.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></svg><p><span>Your config file</span><span class="vh"> becomes </span><span>A graded report</span></p></div>
+          <h2>Is my config risky?</h2>
+          <p class="name">PAN-OS Config Audit</p>
+          <p>Find risky rules and settings, get a grade and follow the steps to fix them.</p>
+          <p class="runs">Python script you run yourself</p>
+          <p class="go"><a class="pill solid" href="https://paloaudit.masonlanders.com/" target="_blank" rel="noopener">Get the script<span class="vh">: PAN-OS Config Audit</span></a></p>
+          <p class="links"><a href="https://paloaudit.masonlanders.com/sample-report.pdf" target="_blank" rel="noopener">Sample report</a><a href="https://github.com/masonlanders/paloalto_audit" target="_blank" rel="noopener">Code</a></p>
+        </li>
+        <li>
+          <div class="flow"><svg viewBox="0 0 200 84" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="24" width="38" height="27" rx="4"/><path d="M3 58h48"/><path d="M21 40a9 9 0 0 1 12 0M27 45h.1"/><path d="M172 12v60" stroke="#fa582d" stroke-width="6"/><path d="M146 27h14M146 57h14M146 42h48M188 36l6 6-6 6"/></g><path d="M55 42h10M135 42h8" stroke="#fa582d" stroke-width="3" stroke-linecap="round"/><svg x="70" y="12" width="60" height="60" viewBox="0 0 32 32"><rect x="3" y="5" width="26" height="22" rx="4" fill="#fa582d"/><path d="M21 16a5 5 0 1 1-10 0 5 5 0 0 1 10 0zM16 8.5v4M16 19.5v4M8.5 16h4M19.5 16h4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></svg><p><span>Your own network</span><span class="vh"> becomes </span><span>What gets through</span></p></div>
+          <h2>Does it really block that?</h2>
+          <p class="name">PAN-OS Red Team Check</p>
+          <p>Test your own firewall from the network to see what actually gets through.</p>
+          <p class="runs">Python script you run yourself</p>
+          <p class="go"><a class="pill solid" href="https://paloredteam.masonlanders.com/" target="_blank" rel="noopener">Get the script<span class="vh">: PAN-OS Red Team Check</span></a></p>
+          <p class="links"><a href="https://paloredteam.masonlanders.com/sample-report.pdf" target="_blank" rel="noopener">Sample report</a><a href="https://github.com/masonlanders/paloalto_redteam" target="_blank" rel="noopener">Code</a></p>
+        </li>
+      </ul>
+    </section>
+
+    <div class="tint"><section class="wrap band">
+      <div class="why">
+        <h2>Why I made them</h2>
+        <p>Every day, and even more so now with AI, more people and organizations are put at risk or compromised. I wanted to help, so I made these tools free and open source.</p>
+      </div>
+    </section></div>
+
+    <section class="wrap band" id="more">
+      <h2>Go deeper</h2>
+      <p class="sub">Guides that go with the tools.</p>
+      <ul class="guides"><li><a href="/guides/audit-palo-alto-firewall/"><h3>How to audit a Palo&nbsp;Alto firewall config</h3><p>What to check, in what order, and what to fix first.</p></a></li><li><a href="/guides/check-pan-os-vulnerabilities/"><h3>Is my <b class="nb">PAN-OS</b> version vulnerable?</h3><p>How to read the advisories, judge the risk and upgrade safely.</p></a></li><li><a href="/guides/migrate-to-palo-alto/"><h3>How to plan a move to Palo&nbsp;Alto</h3><p>What to clean up, what works differently and how to cut over.</p></a></li></ul>
+    </section>
+  </main>
+
+  <footer><p class="wrap">All tools are independent projects and are not affiliated with any company. This site has no analytics or tracking.</p></footer>
+</body>
+</html>

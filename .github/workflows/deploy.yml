@@ -28,7 +28,7 @@ jobs:
       - name: Stage site
         run: |
           mkdir _site
-          cp -r index.html CNAME BingSiteAuth.xml 73b8345f3aa42bafe3fdc2355e9b1bd1.txt google7abfd0e815f1d80c.html favicon.ico robots.txt sitemap.xml llms.txt css js img guides _site/
+          cp -r index.html CNAME BingSiteAuth.xml 73b8345f3aa42bafe3fdc2355e9b1bd1.txt google7abfd0e815f1d80c.html favicon.ico robots.txt sitemap.xml llms.txt css js img guides tools _site/
           # Stamp asset URLs with this commit so browsers fetch new CSS/JS after each deploy.
           find _site -name '*.html' -exec sed -i "s/__BUILD__/${GITHUB_SHA::8}/g" {} +
 
