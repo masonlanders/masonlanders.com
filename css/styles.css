@@ -87,18 +87,12 @@ nav a { padding-block: 13px; }
 dt { font-weight: 600; }
 dd { color: var(--ink-2); }
 
-/* certifications */
-.certs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; margin-top: 44px; }
-.certs > div { grid-column: span 2; padding: 28px; border-radius: 26px; background: var(--card); }
-.certs > div:nth-child(2) { grid-column: span 2; }
-.certs > .lead { grid-column: span 4; background: var(--velvet); color: #fdffff; padding: 34px; }
-.certs h3 { font-size: 1.25rem; letter-spacing: -.015em; margin-bottom: 10px; }
-.certs .lead h3 { font-size: 1.7rem; color: var(--champagne); }
-.certs .lead li { font-size: 1.15rem; }
+/* certifications: six matching cards */
+.certs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 44px; }
+.certs > div { padding: 28px; border-radius: 26px; background: var(--card); }
+.certs h3 { font-size: 1.25rem; letter-spacing: -.015em; padding-bottom: 14px; margin-bottom: 10px; border-bottom: 2px solid var(--champagne); }
 .certs li { display: flex; justify-content: space-between; gap: 14px; padding: 6px 0; }
 .certs span { flex: none; color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.certs .lead span { color: #cfd3e2; }
-.certs > div:nth-child(n+3) { grid-column: span 3; }
 
 footer { background: var(--tint); }
 footer p { padding-block: 26px; color: var(--ink-2); font-size: .82rem; }
@@ -111,10 +105,8 @@ footer p { padding-block: 26px; color: var(--ink-2); font-size: .82rem; }
   .tools li { margin: 26px 0 0; border-radius: 0 0 22px 22px; }
   .tools li::before { content: ""; position: absolute; left: 50%; bottom: 100%; width: 6px; height: 31px; margin-left: -3px; background: #f26b3a; }
 }
-@media (max-width: 800px) {
-  .certs { grid-template-columns: minmax(0, 1fr); }
-  .certs > div, .certs > .lead, .certs > div:nth-child(n) { grid-column: auto; }
-}
+@media (max-width: 900px) { .certs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .certs { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 600px) {
   .brand span { display: none; }
   nav { gap: 18px; }
