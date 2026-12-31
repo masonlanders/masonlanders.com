@@ -79,6 +79,11 @@ nav a { padding-block: 13px; }
 .ember .runs { opacity: 1; }
 :root[data-theme="dark"] .coal { background: #1c1a19; }
 
+.why { max-width: 820px; margin: clamp(56px, 8vw, 96px) auto 0; text-align: center; }
+.why h3 { font-size: 1.15rem; color: #c2441a; }
+:root[data-theme="dark"] .why h3 { color: #ff8052; }
+.why p { font-size: clamp(1.35rem, 2.6vw, 1.9rem); line-height: 1.36; letter-spacing: -.018em; font-weight: 600; margin-top: 12px; text-wrap: pretty; }
+
 /* about */
 .big { font-size: clamp(1.35rem, 2.6vw, 1.9rem); line-height: 1.36; letter-spacing: -.018em; font-weight: 600; margin-top: 26px; max-width: 34em; text-wrap: pretty; }
 .soft { color: var(--ink-2); }
