@@ -1,5 +1,5 @@
 // Runs first in <head>: blocks framing by other sites, then applies the saved light/dark choice
-// before first paint (black and gold unless the visitor picked light).
+// before first paint (dark unless the visitor picked light).
 (function () {
   "use strict";
   // Clickjacking guard. GitHub Pages can't send X-Frame-Options or CSP frame-ancestors (and meta CSP
