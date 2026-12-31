@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How Azure networking works: VNets, subnets, NSGs and resource groups | Mason Landers</title>
+  <meta name="description" content="Azure networking explained: resource groups, VNets, subnets, NSGs, route tables, peering and hub and spoke, plus how to find what is blocking traffic.">
+  <meta name="author" content="Mason Landers">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://masonlanders.com/guides/azure-networking/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://masonlanders.com/guides/azure-networking/">
+  <meta property="og:title" content="How Azure networking works: VNets, subnets, NSGs and resource groups">
+  <meta property="og:description" content="Azure networking explained: resource groups, VNets, subnets, NSGs, route tables, peering and hub and spoke, plus how to find what is blocking traffic.">
+  <meta property="og:site_name" content="Mason Landers">
+  <meta property="og:image" content="https://masonlanders.com/img/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="no-referrer">
+  <script src="/js/theme.js?v=__BUILD__"></script>
+  <link rel="stylesheet" href="/css/styles.css?v=__BUILD__">
+  <link rel="icon" href="/favicon.ico?v=__BUILD__" sizes="48x48">
+  <link rel="icon" href="/img/icon.svg?v=__BUILD__" type="image/svg+xml" sizes="any">
+  <link rel="icon" href="/img/icon-192.png?v=__BUILD__" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"How Azure networking works","description":"Azure networking explained: resource groups, VNets, subnets, NSGs, route tables, peering and hub and spoke, plus how to find what is blocking traffic.","url":"https://masonlanders.com/guides/azure-networking/","mainEntityOfPage":"https://masonlanders.com/guides/azure-networking/","datePublished":"2026-12-31","dateModified":"2026-12-31","inLanguage":"en","image":"https://masonlanders.com/img/share.png","author":{"@type":"Person","@id":"https://masonlanders.com/#mason","name":"Mason Landers","url":"https://masonlanders.com/","jobTitle":"Network Security Engineer"},"publisher":{"@id":"https://masonlanders.com/#mason"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mason Landers","item":"https://masonlanders.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://masonlanders.com/guides/"},{"@type":"ListItem","position":3,"name":"How Azure networking works","item":"https://masonlanders.com/guides/azure-networking/"}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar"><div class="bar-in">
+    <a class="brand" href="/"><svg viewBox="0 0 700 575" aria-hidden="true"><path d="M268 0H418L216 441H480C600 441 660 405 700 362C670 500 590 575 470 575H0Z"/><path d="M492 127C580 127 626 160 626 215C626 290 570 324 505 324H406Z"/></svg><span>Mason Landers</span></a>
+    <nav aria-label="Sections"><a href="/#tools">Tools</a><a href="/#about">About</a><a href="/guides/">Guides</a><a href="/#certifications">Certifications</a></nav>
+    <button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch color mode"><svg class="sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg><svg class="moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.5 5.5 0 0 1 6.4 2.5a5.5 5.5 0 1 0 7.1 7.1z"/></svg></button>
+  </div></header>
+  <main id="main" class="article">
+    <p class="crumb"><a href="/guides/">Guides</a></p>
+    <h1>How Azure networking works</h1>
+    <p class="by">By <a href="/">Mason Landers</a>, Network Security Engineer <time datetime="2026-12-31">December 31, 2026</time></p>
+    <article>
+<p class="lead">Azure networking uses the ideas you already know, under new names. A VNet is your private network, subnets divide it, NSGs filter traffic and route tables steer it. The hard part is seeing how they fit together.</p>
+<svg class="fig wide" viewBox="0 0 440 356" role="img" aria-label="A resource group holds a VNet with the range 10.10.0.0/16. The VNet has a web subnet and an app subnet. Each subnet has its own NSG and a virtual machine."><g fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="436" height="352" rx="16" stroke-dasharray="7 6"/></g><rect class="v30" x="18" y="46" width="404" height="292" rx="14" fill="none" stroke-width="3"/><g class="v10" fill="none" stroke-width="3"><rect x="34" y="122" width="180" height="200" rx="12"/><rect x="226" y="122" width="180" height="200" rx="12"/></g><g fill="none" stroke="currentColor" stroke-width="2"><rect x="50" y="196" width="148" height="46" rx="9"/><rect x="242" y="196" width="148" height="46" rx="9"/><rect x="50" y="260" width="148" height="46" rx="9"/><rect x="242" y="260" width="148" height="46" rx="9"/><path d="M124 242v18M316 242v18"/></g><g fill="currentColor" font-size="17" font-weight="600"><text x="18" y="31">Resource group</text><text x="34" y="74">VNet</text><text x="34" y="98" font-weight="400">10.10.0.0/16, one region</text><g text-anchor="middle"><text x="124" y="150">Web subnet</text><text x="124" y="174" font-weight="400" font-size="16">10.10.1.0/24</text><text x="316" y="150">App subnet</text><text x="316" y="174" font-weight="400" font-size="16">10.10.2.0/24</text><text x="124" y="225">NSG</text><text x="316" y="225">NSG</text><text x="124" y="289">Web VM</text><text x="316" y="289">App VM</text></g></g></svg>
+<h2>The pieces</h2>
+<div class="scroll"><table><thead><tr><th>Azure name</th><th>What it does</th><th>Closest match on site</th></tr></thead><tbody>
+<tr><td>Resource group (RG)</td><td>Holds related resources, so you can manage them together</td><td>A folder</td></tr>
+<tr><td>Virtual network (VNet)</td><td>Your private address space in one region</td><td>A site's network</td></tr>
+<tr><td>Subnet</td><td>A slice of the VNet</td><td>A VLAN and its subnet</td></tr>
+<tr><td>Network security group (NSG)</td><td>Allows or denies traffic by address, port and protocol</td><td>A stateful access list</td></tr>
+<tr><td>Route table (UDR)</td><td>Overrides where traffic goes next</td><td>Static routes</td></tr>
+<tr><td>Peering</td><td>Connects two VNets privately</td><td>A link between two sites</td></tr>
+<tr><td>VPN Gateway or ExpressRoute</td><td>Connects Azure to your offices</td><td>Site-to-site VPN or a private circuit</td></tr>
+</tbody></table></div>
+<h2>Resource groups</h2>
+<p>A resource group is for organizing, permissions and cleanup. <strong>It isn't a network boundary.</strong> Two VMs in different resource groups can talk freely if they share a VNet. Two VMs in the same resource group can't talk privately if their VNets aren't connected.</p>
+<p>Deleting a resource group deletes everything in it. It's common to keep the network in its own group, so removing an app can't take the network with it.</p>
+<h2>VNets and subnets</h2>
+<ul>
+<li><strong>A VNet lives in one region.</strong> Its subnets stretch across that region's availability zones.</li>
+<li><strong>Plan the address range first.</strong> It can't overlap with your offices or with any VNet you want to peer.</li>
+<li><strong>Azure reserves five addresses in every subnet:</strong> the first four and the last. A <code>/24</code> gives you 251, not 254. The smallest subnet is a <code>/29</code>, with three usable.</li>
+<li><strong>Some services need a subnet with an exact name,</strong> such as <code>GatewaySubnet</code>, <code>AzureFirewallSubnet</code> and <code>AzureBastionSubnet</code>.</li>
+</ul>
+<p>Here's the big difference from on site: <strong>subnets in a VNet can reach each other by default.</strong> Azure routes between them for you. Splitting things into subnets separates nothing until you add rules.</p>
+<h2>How NSGs work</h2>
+<p>An NSG is a list of rules with priorities from 100 to 4096. Azure starts at the lowest number and stops at the first match. If none of your rules match, these built-in ones apply:</p>
+<div class="scroll"><table><thead><tr><th>Priority</th><th>Inbound</th><th>Outbound</th></tr></thead><tbody>
+<tr><td>65000</td><td>Allow from the virtual network</td><td>Allow to the virtual network</td></tr>
+<tr><td>65001</td><td>Allow from the Azure load balancer</td><td>Allow to the internet</td></tr>
+<tr><td>65500</td><td>Deny everything else</td><td>Deny everything else</td></tr>
+</tbody></table></div>
+<p>A few things that surprise people:</p>
+<ul>
+<li><strong>"Virtual network" is broader than it sounds.</strong> It also covers peered VNets and connected on-site networks.</li>
+<li><strong>NSGs are stateful.</strong> If a connection is allowed in, the replies are allowed out.</li>
+<li><strong>You can attach one to a subnet, a network interface or both.</strong> With both, each one has to allow the traffic. Inbound traffic meets the subnet's NSG first, and outbound meets the interface's first.</li>
+<li><strong>They don't identify applications.</strong> An NSG sees addresses and ports. To inspect the traffic itself, you need a firewall.</li>
+</ul>
+<p>Attaching NSGs to subnets only is easier to manage. Use <strong>service tags</strong> such as <code>Storage</code> in place of Microsoft's IP ranges, and <strong>application security groups</strong> to name groups of VMs instead of listing their addresses.</p>
+<h2>Routing and firewalls</h2>
+<p>Azure creates the basic routes on its own. To send traffic through a firewall, add a route table to the subnet with a user-defined route:</p>
+<ul>
+<li><strong>Destination:</strong> <code>0.0.0.0/0</code></li>
+<li><strong>Next hop type:</strong> virtual appliance</li>
+<li><strong>Next hop address:</strong> the firewall's inside address, or the internal load balancer in front of a pair</li>
+</ul>
+<p>That route alone doesn't cover traffic between subnets in the same VNet, because Azure's own route for the VNet is more specific. Add routes for those ranges too if you want that traffic inspected. If you run your own firewall VM, also turn on IP forwarding on its network interfaces.</p>
+<h2>Connecting VNets</h2>
+<p>Peering joins two VNets over Microsoft's network. <strong>It isn't transitive:</strong> if A is peered with B, and B with C, A still can't reach C.</p>
+<p>That's why many companies use <strong>hub and spoke</strong>. The hub VNet holds the firewall and the VPN or ExpressRoute gateway. Each app gets its own spoke, peered to the hub, and routes send traffic between spokes through the firewall.</p>
+<h2>Getting to the internet</h2>
+<p>Don't count on a new VM having internet access. Azure used to give VMs outbound access automatically, but Microsoft is moving new VNets to private subnets that don't have it. Set it up on purpose with one of these:</p>
+<ul>
+<li>A NAT gateway</li>
+<li>A firewall</li>
+<li>Outbound rules on a load balancer</li>
+<li>A public IP address on the VM, which is best avoided for most servers</li>
+</ul>
+<p>For admin access, don't open RDP or SSH to the internet. Use Azure Bastion or a VPN.</p>
+<h2>When something can't connect</h2>
+<ol>
+<li><strong>Check the path.</strong> Are the VNets the same, or peered in both directions?</li>
+<li><strong>Check the rules.</strong> Look at <em>effective security rules</em> on the network interface, which combines every NSG that applies.</li>
+<li><strong>Check the routes.</strong> Look at <em>effective routes</em> on the same interface. A route table may be sending traffic somewhere you didn't expect.</li>
+<li><strong>Test it.</strong> In Network Watcher, <em>IP flow verify</em> names the rule that blocks a connection, and <em>Next hop</em> shows where traffic goes.</li>
+<li><strong>Check the VM itself.</strong> The firewall in Windows or Linux may be the one blocking.</li>
+</ol>
+<h2>A good starting design</h2>
+<ul>
+<li>One resource group for networking, and separate ones for each app</li>
+<li>A hub VNet, with a spoke for each app or environment</li>
+<li>An NSG on each subnet that supports one, with a rule that denies traffic from the VNet unless you've allowed it</li>
+<li>Private endpoints for storage and databases, so they don't need public access</li>
+<li>Address ranges written down before you build anything</li>
+</ul>
+<p>Need a refresher on the basics? See <a href="/guides/subnetting-basics/">IP addresses and subnets</a>.</p>
+<p class="note">Azure changes often. For current details, see Microsoft's documentation on <a href="https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview">network security groups</a> and <a href="https://learn.microsoft.com/en-us/azure/networking/design-guide/vnets-subnets">VNets and subnets</a>.</p>
+    </article>
+    <p class="next"><span>Next guide</span><a href="/guides/audit-palo-alto-firewall/">How to audit a Palo Alto firewall config</a></p>
+  </main>
+
+  <footer><p class="wrap">All tools are independent projects and are not affiliated with any company. This site has no analytics or tracking.</p></footer>
+</body>
+</html>
