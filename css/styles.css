@@ -95,7 +95,15 @@ dd { color: var(--ink-2); }
 /* certifications: six matching cards */
 .certs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 44px; }
 .certs > div { padding: 28px; border-radius: 26px; background: var(--card); }
-.certs h3 { font-size: 1.25rem; letter-spacing: -.015em; padding-bottom: 14px; margin-bottom: 10px; border-bottom: 2px solid var(--champagne); }
+.certs svg { flex: none; fill: currentColor; }
+.certs h3 svg { width: 34px; height: 34px; }
+.certs h3 .ms { width: 27px; height: 27px; }
+/* These two logos spell out the name, so they replace the text. */
+.certs h3 .w1 { width: 62px; height: 33px; }
+.certs h3 .w2 { width: 132px; height: 33px; }
+.certs b { display: flex; align-items: center; gap: 10px; font-weight: inherit; }
+.certs b svg { width: 24px; height: 24px; }
+.certs h3 { display: flex; align-items: center; gap: 12px; min-height: 50px; font-size: 1.25rem; letter-spacing: -.015em; padding-bottom: 14px; margin-bottom: 10px; border-bottom: 2px solid var(--champagne); }
 .certs li { display: flex; justify-content: space-between; gap: 14px; padding: 6px 0; }
 .certs span { flex: none; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 
