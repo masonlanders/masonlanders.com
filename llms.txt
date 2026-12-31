@@ -14,6 +14,7 @@
 
 - [How to audit a Palo Alto firewall config](https://masonlanders.com/guides/audit-palo-alto-firewall/): A practical order for auditing a Palo Alto firewall: management access, vulnerabilities, internet-facing rules, logging, and what to fix first.
 - [Is my PAN-OS version vulnerable?](https://masonlanders.com/guides/check-pan-os-vulnerabilities/): How to check whether a Palo Alto firewall is affected by a security advisory: exact version, hotfixes, features in use, urgency and safe upgrades.
+- [What is SASE?](https://masonlanders.com/guides/what-is-sase/): What SASE is and what it does: SD-WAN, SWG, CASB, ZTNA and cloud firewall, with a diagram, a worked example and how Palo Alto Prisma SASE fits together.
 - [How to plan a move to Palo Alto](https://masonlanders.com/guides/migrate-to-palo-alto/): A step-by-step plan for migrating to a Palo Alto firewall: inventory, cleanup, zones, NAT differences, phases, cutover and rollback.
 - [Networking basics: the OSI model](https://masonlanders.com/guides/osi-model/): What the seven OSI layers do, what happens when you open a website, and how to use the layers to troubleshoot a network.
 - [IP addresses and subnets](https://masonlanders.com/guides/subnetting-basics/): How to read an IP address and subnet mask, the subnet sizes worth memorizing, and a quick way to work out any subnet from /24 to /30.

@@ -178,6 +178,7 @@ article { font-size: 1.1rem; line-height: 1.6; }
 article h2 { font-size: clamp(1.6rem, 3.2vw, 2.1rem); line-height: 1.15; letter-spacing: -.025em; margin-top: 52px; }
 article > :is(p, ul, ol), .scroll { margin-top: 18px; }
 article .lead { margin-top: 30px; font-size: 1.3rem; line-height: 1.5; font-weight: 500; letter-spacing: -.012em; }
+article > h3 { margin-top: 34px; font-size: 1.3rem; letter-spacing: -.015em; }
 article > ul { list-style: disc; }
 article > :is(ul, ol:not(.osi)) { padding-left: 1.3em; }
 article > :is(ul, ol:not(.osi)) li { margin-top: 9px; padding-left: 4px; }

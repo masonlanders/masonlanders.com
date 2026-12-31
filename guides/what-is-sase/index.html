@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What is SASE? A plain guide with a diagram and example | Mason Landers</title>
+  <meta name="description" content="What SASE is and what it does: SD-WAN, SWG, CASB, ZTNA and cloud firewall, with a diagram, a worked example and how Palo Alto Prisma SASE fits together.">
+  <meta name="author" content="Mason Landers">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://masonlanders.com/guides/what-is-sase/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://masonlanders.com/guides/what-is-sase/">
+  <meta property="og:title" content="What is SASE? A plain guide with a diagram and example">
+  <meta property="og:description" content="What SASE is and what it does: SD-WAN, SWG, CASB, ZTNA and cloud firewall, with a diagram, a worked example and how Palo Alto Prisma SASE fits together.">
+  <meta property="og:site_name" content="Mason Landers">
+  <meta property="og:image" content="https://masonlanders.com/img/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="no-referrer">
+  <script src="/js/theme.js?v=__BUILD__"></script>
+  <link rel="stylesheet" href="/css/styles.css?v=__BUILD__">
+  <link rel="icon" href="/favicon.ico?v=__BUILD__" sizes="48x48">
+  <link rel="icon" href="/img/icon.svg?v=__BUILD__" type="image/svg+xml" sizes="any">
+  <link rel="icon" href="/img/icon-192.png?v=__BUILD__" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"What is SASE?","description":"What SASE is and what it does: SD-WAN, SWG, CASB, ZTNA and cloud firewall, with a diagram, a worked example and how Palo Alto Prisma SASE fits together.","url":"https://masonlanders.com/guides/what-is-sase/","mainEntityOfPage":"https://masonlanders.com/guides/what-is-sase/","inLanguage":"en","image":"https://masonlanders.com/img/share.png","author":{"@type":"Person","@id":"https://masonlanders.com/#mason","name":"Mason Landers","url":"https://masonlanders.com/","jobTitle":"Network Security Engineer"},"publisher":{"@id":"https://masonlanders.com/#mason"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mason Landers","item":"https://masonlanders.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://masonlanders.com/guides/"},{"@type":"ListItem","position":3,"name":"What is SASE?","item":"https://masonlanders.com/guides/what-is-sase/"}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar"><div class="bar-in">
+    <a class="brand" href="/"><svg viewBox="0 0 700 575" aria-hidden="true"><path d="M268 0H418L216 441H480C600 441 660 405 700 362C670 500 590 575 470 575H0Z"/><path d="M492 127C580 127 626 160 626 215C626 290 570 324 505 324H406Z"/></svg><span>Mason Landers</span></a>
+    <nav aria-label="Sections"><a href="/tools/">Tools</a><a href="/#about">About</a><a href="/guides/">Guides</a><a href="/#certifications">Certifications</a></nav>
+    <button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch color mode"><svg class="sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg><svg class="moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.5 5.5 0 0 1 6.4 2.5a5.5 5.5 0 1 0 7.1 7.1z"/></svg></button>
+  </div></header>
+  <main id="main" class="article">
+    <p class="crumb"><a href="/guides/">Guides</a></p>
+    <h1>What is SASE?</h1>
+    <p class="by">By <a href="/">Mason Landers</a>, Network Security Engineer</p>
+    <article>
+<p class="lead">SASE (say "sassy") stands for Secure Access Service Edge. It moves networking and security into one cloud service, so people get the same protection at home, in a branch or at the main office.</p>
+<svg class="fig big" viewBox="0 0 440 402" role="img" aria-label="Remote users, branches and the main office all connect to one SASE cloud service. It applies web filtering, SaaS control, app access and a cloud firewall, then passes traffic to the internet, cloud apps or the data center."><g class="v10" fill="none" stroke-width="4"><path d="M70 48v62M70 252v92"/><path d="M220 48v62M220 252v92"/><path d="M370 48v62M370 252v92"/></g><g class="box" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="136" height="46" rx="10"/><rect x="2" y="344" width="136" height="56" rx="10"/><rect x="152" y="2" width="136" height="46" rx="10"/><rect x="152" y="344" width="136" height="56" rx="10"/><rect x="302" y="2" width="136" height="46" rx="10"/><rect x="302" y="344" width="136" height="56" rx="10"/></g><rect class="box v10" x="2" y="110" width="436" height="142" rx="16" stroke-width="3"/><rect class="blk" x="14" y="150" width="202" height="40" rx="9"/><rect class="blk" x="224" y="150" width="202" height="40" rx="9"/><rect class="blk" x="14" y="198" width="202" height="40" rx="9"/><rect class="blk" x="224" y="198" width="202" height="40" rx="9"/><g font-size="16" text-anchor="middle" font-weight="600"><g fill="#000"><text x="115" y="176">Web filtering (SWG)</text><text x="325" y="176">SaaS control (CASB)</text><text x="115" y="224">App access (ZTNA)</text><text x="325" y="224">Cloud firewall (FWaaS)</text></g><g fill="currentColor"><text x="220" y="138" font-size="18">SASE cloud service</text><text x="70" y="31">Internet</text><text x="220" y="31">Cloud apps</text><text x="370" y="31">Data center</text><text x="70" y="367">Remote user</text><text x="70" y="387" font-weight="400" font-size="15">App on laptop</text><text x="220" y="367">Branch</text><text x="220" y="387" font-weight="400" font-size="15">SD-WAN</text><text x="370" y="367">Main office</text><text x="370" y="387" font-weight="400" font-size="15">SD-WAN or VPN</text></g></g></svg>
+<h2>The problem it solves</h2>
+<p>Networks used to assume that people, apps and data were all inside the office. One big firewall at headquarters could protect everything.</p>
+<p>Now people work from anywhere, and many apps live in the cloud. Sending a remote worker's traffic to headquarters just to send it back out to Microsoft 365 is slow. Letting it go straight to the internet is fast, but skips your security. SASE puts the security in between, close to the user.</p>
+<h2>What's in it</h2>
+<p>SASE is a combination of services, not one product. It has a networking half and a security half.</p>
+<div class="scroll"><table><thead><tr><th>Part</th><th>What it does</th></tr></thead><tbody>
+<tr><td>SD-WAN</td><td>Connects sites over any internet link, and picks the best path for each app</td></tr>
+<tr><td>Secure web gateway (SWG)</td><td>Blocks dangerous and unwanted websites</td></tr>
+<tr><td>CASB</td><td>Shows and controls how people use cloud apps, such as sharing files outside the company</td></tr>
+<tr><td>ZTNA</td><td>Gives each person access to specific apps, not the whole network</td></tr>
+<tr><td>Firewall as a service (FWaaS)</td><td>Applies firewall rules and threat inspection in the cloud</td></tr>
+</tbody></table></div>
+<p>You may also see <strong>SSE</strong>, for Security Service Edge. That's the security half without <span class="nb">SD-WAN</span>.</p>
+<h2>Example: a company with 12 branches</h2>
+<p>This company is made up, but the situation is common. It has 300 people, 12 branches, a data center and a lot of remote staff. Email and files are in Microsoft 365, and an older inventory app still runs in the data center.</p>
+<div class="scroll"><table><thead><tr><th>Need</th><th>Before</th><th>With SASE</th></tr></thead><tbody>
+<tr><td>Remote staff</td><td>VPN to headquarters for everything</td><td>Connect to the nearest cloud location</td></tr>
+<tr><td>Microsoft 365</td><td>Travels through the data center first</td><td>Checked nearby, then goes straight there</td></tr>
+<tr><td>Inventory app</td><td>VPN users can reach the whole network</td><td>Only the people who need it, and only that app</td></tr>
+<tr><td>Branches</td><td>A firewall and rules to maintain at each one</td><td>SD-WAN at the branch, with shared rules in the cloud</td></tr>
+<tr><td>A new branch</td><td>Wait for a private circuit</td><td>Use any internet link and join the same policy</td></tr>
+</tbody></table></div>
+<h3>Follow one connection</h3>
+<p>A salesperson in a hotel opens the inventory app:</p>
+<ol>
+<li><strong>The laptop connects</strong> to the closest SASE location, not to headquarters.</li>
+<li><strong>The service checks who they are,</strong> and that the laptop meets the rules, such as having disk encryption on.</li>
+<li><strong>It checks the policy.</strong> Sales can use the inventory app, so it allows that app and nothing else in the data center.</li>
+<li><strong>It inspects the traffic</strong> for threats and logs it, then passes it over a private connection to the data center.</li>
+</ol>
+<p>If someone steals that person's password, the attacker still needs an approved laptop. Even then, they can reach one app instead of the whole network.</p>
+<h2>How Palo Alto does it</h2>
+<p>Palo Alto's version is called <strong>Prisma SASE</strong>. These are the main pieces:</p>
+<ul>
+<li><strong>Prisma Access</strong> is the security half, delivered from the cloud.</li>
+<li><strong>Prisma SD-WAN</strong> is the networking half, for branches and data centers.</li>
+<li><strong>Strata Cloud Manager</strong> manages it, and can share policy with your physical firewalls.</li>
+</ul>
+<p>Prisma Access has three kinds of connection, and the names come up constantly:</p>
+<div class="scroll"><table><thead><tr><th>Name</th><th>Connects</th></tr></thead><tbody>
+<tr><td>Mobile users</td><td>People, usually through the GlobalProtect app</td></tr>
+<tr><td>Remote networks</td><td>Branches, over IPsec tunnels</td></tr>
+<tr><td>Service connections</td><td>Your data center or headquarters, so users can reach private apps</td></tr>
+</tbody></table></div>
+<p>If you already know Palo Alto firewalls, much of it will feel familiar. You still write rules with zones, applications, users and security profiles.</p>
+<h2>When it makes sense</h2>
+<ul>
+<li><strong>Good fit:</strong> many remote staff, many branches, mostly cloud apps, or a VPN that's slow or overloaded.</li>
+<li><strong>Less urgent:</strong> one office, few remote staff, and most apps on site. A good firewall may be all you need.</li>
+</ul>
+<p>It doesn't have to replace your firewalls. Many companies keep them in the data center and larger offices, and use SASE for branches and remote staff.</p>
+<h2>How to start</h2>
+<ol>
+<li><strong>List your users, sites and apps,</strong> and note where each app lives.</li>
+<li><strong>Sort out identity first.</strong> SASE rules depend on knowing who someone is, so get single sign-on and multi-factor authentication working.</li>
+<li><strong>Start with remote staff.</strong> Move a small group off the old VPN and compare.</li>
+<li><strong>Move branches next,</strong> one at a time, starting with a low-risk site.</li>
+<li><strong>Tighten access last.</strong> Use the logs to replace broad access with rules for each app.</li>
+</ol>
+<p>Test the apps that tend to cause trouble, such as voice calls, and sites that only allow your office's IP address. Your traffic will come from new addresses, so those sites need to be updated.</p>
+<p>Moving firewalls too? See <a href="/guides/migrate-to-palo-alto/">how to plan a move to Palo Alto</a>.</p>
+<p class="note">Product names and features change. For current details, see <a href="https://docs.paloaltonetworks.com/strata-cloud-manager/getting-started/overview/get-started">Palo Alto's documentation</a>.</p>
+    </article>
+    <p class="next"><span>Next guide</span><a href="/guides/migrate-to-palo-alto/">How to plan a move to Palo Alto</a></p>
+  </main>
+
+  <footer><p class="wrap">All tools are independent projects and are not affiliated with any company. This site has no analytics or tracking.</p></footer>
+</body>
+</html>
