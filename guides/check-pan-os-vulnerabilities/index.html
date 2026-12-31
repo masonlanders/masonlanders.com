@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to check if your PAN-OS version is vulnerable | Mason Landers</title>
+  <meta name="description" content="How to check whether a Palo Alto firewall is affected by a security advisory: exact version, hotfixes, features in use, urgency and safe upgrades.">
+  <meta name="author" content="Mason Landers">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://masonlanders.com/guides/check-pan-os-vulnerabilities/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://masonlanders.com/guides/check-pan-os-vulnerabilities/">
+  <meta property="og:title" content="How to check if your PAN-OS version is vulnerable">
+  <meta property="og:description" content="How to check whether a Palo Alto firewall is affected by a security advisory: exact version, hotfixes, features in use, urgency and safe upgrades.">
+  <meta property="og:site_name" content="Mason Landers">
+  <meta property="og:image" content="https://masonlanders.com/img/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="no-referrer">
+  <script src="/js/theme.js?v=__BUILD__"></script>
+  <link rel="stylesheet" href="/css/styles.css?v=__BUILD__">
+  <link rel="icon" href="/favicon.ico?v=__BUILD__" sizes="48x48">
+  <link rel="icon" href="/img/icon.svg?v=__BUILD__" type="image/svg+xml" sizes="any">
+  <link rel="icon" href="/img/icon-192.png?v=__BUILD__" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Is my PAN-OS version vulnerable?","description":"How to check whether a Palo Alto firewall is affected by a security advisory: exact version, hotfixes, features in use, urgency and safe upgrades.","url":"https://masonlanders.com/guides/check-pan-os-vulnerabilities/","mainEntityOfPage":"https://masonlanders.com/guides/check-pan-os-vulnerabilities/","datePublished":"2026-12-31","dateModified":"2026-12-31","inLanguage":"en","image":"https://masonlanders.com/img/share.png","author":{"@type":"Person","@id":"https://masonlanders.com/#mason","name":"Mason Landers","url":"https://masonlanders.com/","jobTitle":"Network Security Engineer"},"publisher":{"@id":"https://masonlanders.com/#mason"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mason Landers","item":"https://masonlanders.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://masonlanders.com/guides/"},{"@type":"ListItem","position":3,"name":"Is my PAN-OS version vulnerable?","item":"https://masonlanders.com/guides/check-pan-os-vulnerabilities/"}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar"><div class="bar-in">
+    <a class="brand" href="/"><svg viewBox="0 0 700 575" aria-hidden="true"><path d="M268 0H418L216 441H480C600 441 660 405 700 362C670 500 590 575 470 575H0Z"/><path d="M492 127C580 127 626 160 626 215C626 290 570 324 505 324H406Z"/></svg><span>Mason Landers</span></a>
+    <nav aria-label="Sections"><a href="/#tools">Tools</a><a href="/#about">About</a><a href="/guides/">Guides</a><a href="/#certifications">Certifications</a></nav>
+    <button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch color mode"><svg class="sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg><svg class="moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.5 5.5 0 0 1 6.4 2.5a5.5 5.5 0 1 0 7.1 7.1z"/></svg></button>
+  </div></header>
+  <main id="main" class="article">
+    <p class="crumb"><a href="/guides/">Guides</a></p>
+    <h1>Is my <b class="nb">PAN-OS</b> version vulnerable?</h1>
+    <p class="by">By <a href="/">Mason Landers</a>, Network Security Engineer <time datetime="2026-12-31">December 31, 2026</time></p>
+    <article>
+<p class="lead">To know whether a Palo Alto firewall is vulnerable, you need three things: the exact version, the model and the features you use. The version alone can give you the wrong answer.</p>
+<h2>1. Find your exact version</h2>
+<p>Look at <em>Dashboard &gt; General Information</em>, or run this in the CLI:</p>
+<pre><code>show system info</code></pre>
+<p>Note <code>sw-version</code> and <code>model</code>. A version such as <code>11.1.4-h7</code> has three parts:</p>
+<ul>
+<li><strong>11.1</strong> is the release line.</li>
+<li><strong>4</strong> is the maintenance release.</li>
+<li><strong>h7</strong> is the hotfix. Always include it, because many fixes come out as hotfixes.</li>
+</ul>
+<h2>2. Compare it with the advisories</h2>
+<p>Palo Alto publishes every advisory at <a href="https://security.paloaltonetworks.com/">security.paloaltonetworks.com</a>. For each one, check the affected versions for <em>your</em> release line.</p>
+<p><strong>A higher number isn't always safer.</strong> A fix can arrive in a hotfix for an older maintenance release before it reaches a newer one. So <code>11.1.4</code> with the right hotfix may be fixed while a plain <code>11.1.5</code> is not. Use the fixed versions listed in the advisory instead of guessing.</p>
+<h2>3. Check whether it applies to you</h2>
+<p>Many advisories need a certain setup. Look for the section on required configuration, and ask:</p>
+<ul>
+<li>Do you use the feature, such as a GlobalProtect portal or gateway?</li>
+<li>Does it affect your model? Some cover only certain hardware, or only VM-Series.</li>
+<li>Can an attacker reach it? A management page open to the internet is far more urgent than one limited to an admin network.</li>
+</ul>
+<h2>4. Decide how fast to move</h2>
+<div class="scroll"><table><thead><tr><th>Situation</th><th>What to do</th></tr></thead><tbody>
+<tr><td>Being exploited, and reachable</td><td>Act now. Apply the workaround today, upgrade as soon as you can, and look for signs of compromise</td></tr>
+<tr><td>Serious, and reachable</td><td>Schedule an urgent upgrade</td></tr>
+<tr><td>Serious, not reachable</td><td>Confirm that it really isn't, then upgrade soon</td></tr>
+<tr><td>Low severity</td><td>Include it in your next planned upgrade</td></tr>
+</tbody></table></div>
+<p>Upgrading closes the hole, but it doesn't remove an attacker who already got in. If the flaw was being exploited while you were exposed, follow the advisory's steps for checking, and contact Palo Alto support if you find anything.</p>
+<h2>5. Upgrade safely</h2>
+<ol>
+<li><strong>Choose the target.</strong> Pick a version that fixes everything that applies to you. Check Palo Alto's preferred releases and the end-of-life dates too.</li>
+<li><strong>Read the release notes</strong> for the upgrade path, known issues and changes in behavior.</li>
+<li><strong>Back up.</strong> Export a named config snapshot and store it off the firewall.</li>
+<li><strong>Update content first.</strong> A PAN-OS release can need a minimum Applications and Threats version.</li>
+<li><strong>In a high availability pair, upgrade one firewall at a time.</strong> Check that the first is healthy before you start the second.</li>
+<li><strong>Test afterwards.</strong> Check internet access, VPNs, GlobalProtect and your most important apps.</li>
+</ol>
+<h2>Do it faster</h2>
+<p>I built <a href="https://paloalto.masonlanders.com/">PAN-OS Advisory Check</a> for this. Enter a model and version, and it shows which advisories apply and which build to upgrade to. It's free, runs in your browser, and re-checks Palo Alto's advisories several times a day.</p>
+<p>Then check the rest of the firewall with <a href="/guides/audit-palo-alto-firewall/">how to audit a Palo Alto firewall config</a>.</p>
+    </article>
+    <p class="next"><span>Next guide</span><a href="/guides/migrate-to-palo-alto/">How to plan a move to Palo Alto</a></p>
+  </main>
+
+  <footer><p class="wrap">All tools are independent projects and are not affiliated with any company. This site has no analytics or tracking.</p></footer>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IP addresses and subnets explained | Mason Landers</title>
+  <meta name="description" content="How to read an IP address and subnet mask, the subnet sizes worth memorizing, and a quick way to work out any subnet from /24 to /30.">
+  <meta name="author" content="Mason Landers">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://masonlanders.com/guides/subnetting-basics/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://masonlanders.com/guides/subnetting-basics/">
+  <meta property="og:title" content="IP addresses and subnets explained">
+  <meta property="og:description" content="How to read an IP address and subnet mask, the subnet sizes worth memorizing, and a quick way to work out any subnet from /24 to /30.">
+  <meta property="og:site_name" content="Mason Landers">
+  <meta property="og:image" content="https://masonlanders.com/img/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="no-referrer">
+  <script src="/js/theme.js?v=__BUILD__"></script>
+  <link rel="stylesheet" href="/css/styles.css?v=__BUILD__">
+  <link rel="icon" href="/favicon.ico?v=__BUILD__" sizes="48x48">
+  <link rel="icon" href="/img/icon.svg?v=__BUILD__" type="image/svg+xml" sizes="any">
+  <link rel="icon" href="/img/icon-192.png?v=__BUILD__" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"IP addresses and subnets","description":"How to read an IP address and subnet mask, the subnet sizes worth memorizing, and a quick way to work out any subnet from /24 to /30.","url":"https://masonlanders.com/guides/subnetting-basics/","mainEntityOfPage":"https://masonlanders.com/guides/subnetting-basics/","datePublished":"2026-12-31","dateModified":"2026-12-31","inLanguage":"en","image":"https://masonlanders.com/img/share.png","author":{"@type":"Person","@id":"https://masonlanders.com/#mason","name":"Mason Landers","url":"https://masonlanders.com/","jobTitle":"Network Security Engineer"},"publisher":{"@id":"https://masonlanders.com/#mason"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mason Landers","item":"https://masonlanders.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://masonlanders.com/guides/"},{"@type":"ListItem","position":3,"name":"IP addresses and subnets","item":"https://masonlanders.com/guides/subnetting-basics/"}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar"><div class="bar-in">
+    <a class="brand" href="/"><svg viewBox="0 0 700 575" aria-hidden="true"><path d="M268 0H418L216 441H480C600 441 660 405 700 362C670 500 590 575 470 575H0Z"/><path d="M492 127C580 127 626 160 626 215C626 290 570 324 505 324H406Z"/></svg><span>Mason Landers</span></a>
+    <nav aria-label="Sections"><a href="/#tools">Tools</a><a href="/#about">About</a><a href="/guides/">Guides</a><a href="/#certifications">Certifications</a></nav>
+    <button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch color mode"><svg class="sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg><svg class="moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.5 5.5 0 0 1 6.4 2.5a5.5 5.5 0 1 0 7.1 7.1z"/></svg></button>
+  </div></header>
+  <main id="main" class="article">
+    <p class="crumb"><a href="/guides/">Guides</a></p>
+    <h1>IP addresses and subnets</h1>
+    <p class="by">By <a href="/">Mason Landers</a>, Network Security Engineer <time datetime="2026-12-31">December 31, 2026</time></p>
+    <article>
+<p class="lead">A subnet is a group of IP addresses that can talk to each other directly. Anything outside the group has to go through a router or firewall. Subnetting is deciding how big each group is.</p>
+<h2>Reading an address</h2>
+<p>Take <code>192.168.10.70/24</code>. An IPv4 address has 32 bits, and the <code>/24</code> says how many of them identify the network. The rest identify the device.</p>
+<ul>
+<li><strong>Network:</strong> <code>192.168.10</code>, the first 24 bits.</li>
+<li><strong>Device:</strong> <code>70</code>, the last 8 bits.</li>
+</ul>
+<p>You may also see the <code>/24</code> written as the subnet mask <code>255.255.255.0</code>. They mean the same thing. A bigger number after the slash means a smaller subnet.</p>
+<h2>Sizes worth memorizing</h2>
+<div class="scroll"><table><thead><tr><th>Prefix</th><th>Subnet mask</th><th>Usable addresses</th></tr></thead><tbody>
+<tr><td>/24</td><td>255.255.255.0</td><td>254</td></tr>
+<tr><td>/25</td><td>255.255.255.128</td><td>126</td></tr>
+<tr><td>/26</td><td>255.255.255.192</td><td>62</td></tr>
+<tr><td>/27</td><td>255.255.255.224</td><td>30</td></tr>
+<tr><td>/28</td><td>255.255.255.240</td><td>14</td></tr>
+<tr><td>/29</td><td>255.255.255.248</td><td>6</td></tr>
+<tr><td>/30</td><td>255.255.255.252</td><td>2</td></tr>
+</tbody></table></div>
+<p>Each step cuts the size in half. Two addresses in each subnet are reserved: the first names the network and the last is the broadcast address. The exception is a <code>/31</code>, which uses both of its addresses for a link between two devices.</p>
+<h2>Find the subnet an address belongs to</h2>
+<p>Which subnet is <code>192.168.10.70/26</code> in?</p>
+<ol>
+<li><strong>Find the block size.</strong> Subtract the last number of the mask from 256. For a <code>/26</code>, that's 256 − 192 = <strong>64</strong>.</li>
+<li><strong>Count up in blocks.</strong> Subnets start at 0, 64, 128 and 192.</li>
+<li><strong>Find where the address falls.</strong> 70 is between 64 and 128, so the subnet is <code>192.168.10.64/26</code>.</li>
+<li><strong>Work out the rest.</strong> The broadcast address is one below the next block, <code>.127</code>. Devices can use <code>.65</code> to <code>.126</code>.</li>
+</ol>
+<p>This works for any prefix from <code>/24</code> to <code>/30</code>.</p>
+<h2>Private addresses</h2>
+<p>These ranges are for internal networks and aren't routed on the internet:</p>
+<ul>
+<li><code>10.0.0.0/8</code></li>
+<li><code>172.16.0.0/12</code>, which is 172.16.x.x to 172.31.x.x</li>
+<li><code>192.168.0.0/16</code></li>
+</ul>
+<p>If a device has an address starting with <code>169.254</code>, it gave itself one because it couldn't get one from DHCP. Look for a DHCP or VLAN problem.</p>
+<h2>Planning tips</h2>
+<ul>
+<li><strong>Leave room to grow.</strong> A <code>/24</code> per VLAN is easy to read and enough for most user networks.</li>
+<li><strong>Don't overlap sites.</strong> Two offices that both use <code>192.168.1.0/24</code> are painful to connect by VPN later.</li>
+<li><strong>Give each site one larger block,</strong> such as a <code>/16</code> or <code>/20</code>, and cut subnets from it. One route can then cover the whole site.</li>
+<li><strong>Write it down.</strong> A shared list of who uses what prevents most address conflicts.</li>
+</ul>
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Wrong mask on one device.</strong> It reaches some neighbors but not others, because it misjudges what's local.</li>
+<li><strong>Wrong gateway.</strong> The device reaches its own subnet and nothing else. The gateway must be inside the same subnet.</li>
+</ul>
+<p>Next, learn <a href="/guides/vlans-explained/">how VLANs keep those subnets apart</a> on the same switches.</p>
+    </article>
+    <p class="next"><span>Next guide</span><a href="/guides/vlans-explained/">VLANs explained</a></p>
+  </main>
+
+  <footer><p class="wrap">All tools are independent projects and are not affiliated with any company. This site has no analytics or tracking.</p></footer>
+</body>
+</html>

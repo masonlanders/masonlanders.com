@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to plan a firewall migration to Palo Alto | Mason Landers</title>
+  <meta name="description" content="A step-by-step plan for migrating to a Palo Alto firewall: inventory, cleanup, zones, NAT differences, phases, cutover and rollback.">
+  <meta name="author" content="Mason Landers">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://masonlanders.com/guides/migrate-to-palo-alto/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://masonlanders.com/guides/migrate-to-palo-alto/">
+  <meta property="og:title" content="How to plan a firewall migration to Palo Alto">
+  <meta property="og:description" content="A step-by-step plan for migrating to a Palo Alto firewall: inventory, cleanup, zones, NAT differences, phases, cutover and rollback.">
+  <meta property="og:site_name" content="Mason Landers">
+  <meta property="og:image" content="https://masonlanders.com/img/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="no-referrer">
+  <script src="/js/theme.js?v=__BUILD__"></script>
+  <link rel="stylesheet" href="/css/styles.css?v=__BUILD__">
+  <link rel="icon" href="/favicon.ico?v=__BUILD__" sizes="48x48">
+  <link rel="icon" href="/img/icon.svg?v=__BUILD__" type="image/svg+xml" sizes="any">
+  <link rel="icon" href="/img/icon-192.png?v=__BUILD__" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"How to plan a move to Palo Alto","description":"A step-by-step plan for migrating to a Palo Alto firewall: inventory, cleanup, zones, NAT differences, phases, cutover and rollback.","url":"https://masonlanders.com/guides/migrate-to-palo-alto/","mainEntityOfPage":"https://masonlanders.com/guides/migrate-to-palo-alto/","datePublished":"2026-12-31","dateModified":"2026-12-31","inLanguage":"en","image":"https://masonlanders.com/img/share.png","author":{"@type":"Person","@id":"https://masonlanders.com/#mason","name":"Mason Landers","url":"https://masonlanders.com/","jobTitle":"Network Security Engineer"},"publisher":{"@id":"https://masonlanders.com/#mason"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mason Landers","item":"https://masonlanders.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://masonlanders.com/guides/"},{"@type":"ListItem","position":3,"name":"How to plan a move to Palo Alto","item":"https://masonlanders.com/guides/migrate-to-palo-alto/"}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar"><div class="bar-in">
+    <a class="brand" href="/"><svg viewBox="0 0 700 575" aria-hidden="true"><path d="M268 0H418L216 441H480C600 441 660 405 700 362C670 500 590 575 470 575H0Z"/><path d="M492 127C580 127 626 160 626 215C626 290 570 324 505 324H406Z"/></svg><span>Mason Landers</span></a>
+    <nav aria-label="Sections"><a href="/#tools">Tools</a><a href="/#about">About</a><a href="/guides/">Guides</a><a href="/#certifications">Certifications</a></nav>
+    <button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch color mode"><svg class="sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg><svg class="moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.5 5.5 0 0 1 6.4 2.5a5.5 5.5 0 1 0 7.1 7.1z"/></svg></button>
+  </div></header>
+  <main id="main" class="article">
+    <p class="crumb"><a href="/guides/">Guides</a></p>
+    <h1>How to plan a move to Palo&nbsp;Alto</h1>
+    <p class="by">By <a href="/">Mason Landers</a>, Network Security Engineer <time datetime="2026-12-31">December 31, 2026</time></p>
+    <article>
+<p class="lead">Moving to Palo Alto from another firewall goes best when you treat it as a cleanup, not a copy. If you convert every old rule as it stands, you carry years of old mistakes onto new hardware.</p>
+<h2>1. Write down what you have</h2>
+<ul>
+<li>Interfaces, zones, VLANs, routes and any dynamic routing</li>
+<li>Public IP addresses and every NAT rule</li>
+<li>Site-to-site VPNs, with a contact for each remote end</li>
+<li>Remote access users and how they log in</li>
+<li>Security rules, with hit counts</li>
+<li>Peak throughput, session counts, and how much traffic you plan to decrypt</li>
+</ul>
+<p>Contact the VPN partners early. They're outside your control, and they can hold up a cutover.</p>
+<h2>2. Clean up before you convert</h2>
+<p>Remove expired rules, unused objects and duplicates on the old firewall first. Problems are easier to spot on a system you know. If something breaks, you'll know it was the cleanup and not the new firewall.</p>
+<h2>3. Design the zones</h2>
+<p>Palo Alto policy is built on zones, so plan them before the rules. Group networks by trust and purpose, such as users, servers, guests and internet. With too few, you can't control much between networks. With too many, the rulebase gets hard to read.</p>
+<h2>4. Know what works differently</h2>
+<ul>
+<li><strong>NAT and security rules:</strong> for inbound traffic, the security rule uses the original public IP address, but the zone where the server really sits. This catches almost everyone once.</li>
+<li><strong>Applications, not ports:</strong> rules can name the application itself. <code>application-default</code> then limits it to its normal ports.</li>
+<li><strong>Traffic inside a zone is allowed by default,</strong> and traffic between zones is denied.</li>
+<li><strong>Changes need a commit.</strong> Nothing takes effect until then.</li>
+</ul>
+<h2>5. Move in phases</h2>
+<div class="scroll"><table><thead><tr><th>Phase</th><th>Goal</th></tr></thead><tbody>
+<tr><td>1. Match</td><td>Move the cleaned-up rules, with security profiles and logging on from the start</td></tr>
+<tr><td>2. Settle</td><td>Fix what comes up, and let the logs show which applications each rule really carries</td></tr>
+<tr><td>3. Tighten</td><td>Replace port rules with application rules, a few at a time. Policy Optimizer helps here</td></tr>
+<tr><td>4. Extend</td><td>Add user-based rules and decryption, starting with a small group</td></tr>
+</tbody></table></div>
+<p>Avoid turning on everything on day one. If something fails, you want only one likely cause.</p>
+<h2>6. Plan the cutover</h2>
+<ol>
+<li><strong>Write a test list</strong> with the people who own each app. Include internet, email, VPNs, phones, payments and remote access.</li>
+<li><strong>Write the rollback plan,</strong> with a time when you'll stop and go back.</li>
+<li><strong>Prepare the firewall early.</strong> Get licenses, updates and the PAN-OS version sorted out beforehand.</li>
+<li><strong>Watch for old ARP entries.</strong> Nearby routers may remember the old firewall's MAC address, so you may need to clear them, or ask your internet provider to.</li>
+<li><strong>Keep the old firewall</strong> ready to reconnect until you're confident.</li>
+</ol>
+<h2>7. Check your work</h2>
+<p>A week or two later, look for rules with no hits, unexpected denies and anything opened "just for now" during the cutover. Then <a href="/guides/audit-palo-alto-firewall/">audit the config</a>.</p>
+<h2>Start with the design</h2>
+<p>My free <a href="https://fwmigration.masonlanders.com/">Firewall Migration Discovery</a> tool asks about your current setup and suggests a Palo Alto design and an order for the move. Use it as a starting point, and confirm sizing and licenses with Palo Alto or your partner.</p>
+    </article>
+    <p class="next"><span>Next guide</span><a href="/guides/osi-model/">Networking basics: the OSI model</a></p>
+  </main>
+
+  <footer><p class="wrap">All tools are independent projects and are not affiliated with any company. This site has no analytics or tracking.</p></footer>
+</body>
+</html>
