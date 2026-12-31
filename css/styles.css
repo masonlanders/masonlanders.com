@@ -141,3 +141,4 @@ footer p { padding-block: 26px; color: var(--ink-2); font-size: .82rem; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media (prefers-reduced-transparency: reduce) { .bar { background: var(--bg); } }
 @media print { .bar, .rack, .cta { display: none; } .tools li, .certs > div { background: none !important; color: #000 !important; } .tools *, .certs * { color: #000 !important; } }
+.nb { white-space: nowrap; }
