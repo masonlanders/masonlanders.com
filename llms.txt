@@ -1,6 +1,6 @@
 # Mason Landers
 
-> Mason Landers is a network security engineer who works with Palo Alto Networks, Fortinet, SD-WAN and Azure, and builds free, open source tools for Palo Alto firewalls.
+> Mason Landers is a network security engineer who works with Palo Alto Networks, Fortinet, SD-WAN and cloud networking, and builds free, open source tools for Palo Alto firewalls.
 
 ## Tools
 
