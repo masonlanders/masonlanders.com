@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://masonlanders.com/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://masonlanders.com/guides/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://masonlanders.com/guides/audit-palo-alto-firewall/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://masonlanders.com/guides/check-pan-os-vulnerabilities/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://masonlanders.com/guides/migrate-to-palo-alto/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://masonlanders.com/guides/osi-model/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://masonlanders.com/guides/subnetting-basics/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://masonlanders.com/guides/vlans-explained/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://masonlanders.com/guides/azure-networking/</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://masonlanders.com/guides/audit-palo-alto-firewall/</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://masonlanders.com/guides/check-pan-os-vulnerabilities/</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://masonlanders.com/guides/migrate-to-palo-alto/</loc><lastmod>2026-12-31</lastmod></url>
 </urlset>
