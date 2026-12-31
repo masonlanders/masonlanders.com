@@ -92,10 +92,16 @@ nav a { padding-block: 13px; }
 dt { font-weight: 600; }
 dd { color: var(--ink-2); }
 
-/* certifications: six matching cards */
+/* certifications: six matching cards, each in its company's color (lighter shades in dark mode) */
+.pan { --c: #f04e23; } .ftnt { --c: #da291c; } .msft { --c: #0078d4; } .csco { --c: #0a8bbf; } .comp { --c: #c8202f; } .itil { --c: #7a4fd6; } .lpi { --c: #b98500; }
+:root[data-theme="dark"] :is(.ftnt, .comp) { --c: #ff5a4f; }
+:root[data-theme="dark"] .msft { --c: #3aa0f3; }
+:root[data-theme="dark"] .csco { --c: #1ba0d7; }
+:root[data-theme="dark"] .itil { --c: #a884f0; }
+:root[data-theme="dark"] .lpi { --c: #fdc300; }
 .certs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 44px; }
-.certs > div { padding: 28px; border-radius: 26px; background: var(--card); }
-.certs svg { flex: none; fill: currentColor; }
+.certs > div { padding: 28px; border-radius: 26px; background: var(--card); background: color-mix(in srgb, var(--c, var(--champagne)) 8%, var(--card)); }
+.certs svg { flex: none; fill: var(--c); }
 .certs h3 svg { width: 34px; height: 34px; }
 .certs h3 .ms { width: 27px; height: 27px; }
 /* These two logos spell out the name, so they replace the text. */
@@ -103,7 +109,7 @@ dd { color: var(--ink-2); }
 .certs h3 .w2 { width: 132px; height: 33px; }
 .certs b { display: flex; align-items: center; gap: 10px; font-weight: inherit; }
 .certs b svg { width: 24px; height: 24px; }
-.certs h3 { display: flex; align-items: center; gap: 12px; min-height: 50px; font-size: 1.25rem; letter-spacing: -.015em; padding-bottom: 14px; margin-bottom: 10px; border-bottom: 2px solid var(--champagne); }
+.certs h3 { display: flex; align-items: center; gap: 12px; min-height: 50px; font-size: 1.25rem; letter-spacing: -.015em; padding-bottom: 14px; margin-bottom: 10px; border-bottom: 2px solid var(--c, var(--champagne)); }
 .certs li { display: flex; justify-content: space-between; gap: 14px; padding: 6px 0; }
 .certs span { flex: none; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 
