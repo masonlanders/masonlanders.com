@@ -35,10 +35,20 @@
 
   <main id="main">
     <section class="hero">
-      <svg class="mark" viewBox="0 0 700 575" aria-hidden="true"><path d="M268 0H418L216 441H480C600 441 660 405 700 362C670 500 590 575 470 575H0Z"/><path d="M492 127C580 127 626 160 626 215C626 290 570 324 505 324H406Z"/></svg>
-      <h1>Mason Landers</h1>
-      <p class="role">Network Security Engineer</p>
-      <p class="lede">I work on firewalls, SD-WAN and cloud networks, mostly with Palo Alto. On the side, I build free tools that make Palo Alto firewalls easier to plan, check and test.</p>
+      <div class="stage">
+        <svg class="glow" viewBox="0 0 700 575" aria-hidden="true"><defs>
+          <filter id="g1" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="70"/></filter>
+          <filter id="g2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="13"/></filter>
+          <linearGradient id="rim" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#fff2d6"/><stop offset=".5" stop-color="#d2b68a" stop-opacity=".55"/><stop offset="1" stop-color="#d2b68a" stop-opacity=".12"/></linearGradient>
+          <linearGradient id="face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#15120d"/><stop offset="1" stop-color="#000"/></linearGradient>
+          <g id="ld"><path d="M268 0H418L216 441H480C600 441 660 405 700 362C670 500 590 575 470 575H0Z"/><path d="M492 127C580 127 626 160 626 215C626 290 570 324 505 324H406Z"/></g></defs>
+          <use href="#ld" fill="#b98d45" opacity=".6" filter="url(#g1)"/><use href="#ld" fill="#e6c88f" opacity=".5" filter="url(#g2)"/><use href="#ld" fill="url(#face)" stroke="url(#rim)" stroke-width="2.5"/></svg>
+        <div class="title">
+          <h1>Mason Landers</h1>
+          <p class="role">Network Security Engineer</p>
+          <ul class="focus"><li>Palo Alto</li><li>Fortinet</li><li>SD-WAN</li><li>Cloud Networking</li></ul>
+        </div>
+      </div>
       <p class="cta"><a class="pill solid" href="#tools">See the tools</a><a class="pill" href="https://github.com/masonlanders">GitHub</a><a class="pill" href="https://www.linkedin.com/in/mason-landers">LinkedIn</a></p>
     </section>
 
@@ -54,7 +64,7 @@
         <rect x="8" y="4" width="1184" height="140" rx="16" fill="url(#metal)"/>
         <g fill="#0c0b0a"><rect x="24" y="26" width="16" height="11" rx="5.5"/><rect x="24" y="111" width="16" height="11" rx="5.5"/><rect x="1160" y="26" width="16" height="11" rx="5.5"/><rect x="1160" y="111" width="16" height="11" rx="5.5"/></g>
         <rect x="252" y="28" width="98" height="84" fill="url(#holes)"/><rect x="854" y="28" width="98" height="84" fill="url(#holes)"/>
-        <g transform="translate(557 40) scale(.123)" fill="#fff"><path d="M268 0H418L216 441H480C600 441 660 405 700 362C670 500 590 575 470 575H0Z"/><path d="M492 127C580 127 626 160 626 215C626 290 570 324 505 324H406Z"/></g>
+        <rect x="546" y="28" width="112" height="84" fill="url(#holes)"/>
         <use href="#p" x="87" y="36"/><use href="#p" x="87" y="76"/><use href="#p" x="131" y="36"/><use href="#p" x="131" y="76"/><use href="#p" x="175" y="36"/><use href="#p" x="175" y="76"/><use href="#p" x="387" y="36"/><use href="#p" x="387" y="76"/><use href="#p" x="431" y="36"/><use href="#p" x="431" y="76"/><use href="#p" x="475" y="36"/><use href="#p" x="475" y="76"/><use href="#p" x="687" y="36"/><use href="#p" x="687" y="76"/><use href="#p" x="731" y="36"/><use href="#p" x="731" y="76"/><use href="#p" x="775" y="36"/><use href="#p" x="775" y="76"/><use href="#p" x="987" y="36"/><use href="#p" x="987" y="76"/><use href="#p" x="1031" y="36"/><use href="#p" x="1031" y="76"/><use href="#p" x="1075" y="36"/><use href="#p" x="1075" y="76"/>
         <g class="cables"><path d="M150 112V230M450 112V230M750 112V230M1050 112V230" stroke="#fa582d" stroke-width="9"/><g fill="#f4ebe4"><rect x="137" y="84" width="26" height="36" rx="4"/><rect x="437" y="84" width="26" height="36" rx="4"/><rect x="737" y="84" width="26" height="36" rx="4"/><rect x="1037" y="84" width="26" height="36" rx="4"/></g><g fill="#b9afa7"><rect x="145" y="84" width="10" height="17"/><rect x="445" y="84" width="10" height="17"/><rect x="745" y="84" width="10" height="17"/><rect x="1045" y="84" width="10" height="17"/></g></g>
       </svg></div>
@@ -103,16 +113,19 @@
     </section>
 
     <div class="tint"><section class="wrap band" id="about">
-      <h2>About me</h2>
-      <p class="big">I'm passionate about networking and security. I started in tech in 2021 and worked my way up to designing and architecting networks. This field changes fast, and staying ahead means always learning.</p>
-      <h3 class="with">What I work with</h3>
+      <div class="split">
+        <div><h2>About me</h2>
+      <p class="big">I'm passionate about networking and security. I started in tech in 2021 and worked my way up to designing and architecting networks. Today I work on firewalls, SD-WAN and cloud networks, mostly with Palo Alto.</p>
+        <p class="big">On the side, I build free tools that make Palo Alto firewalls easier to plan, check and test. This field changes fast, and staying ahead means always learning.</p></div>
+        <div><h3 class="with">What I work with</h3>
       <dl class="skills">
         <div><dt>Palo Alto</dt><dd>NGFW, Panorama, Strata Cloud Manager, Prisma Access, SD-WAN, GlobalProtect, App-ID, Advanced Threat Prevention, URL Filtering, WildFire, high availability, VM-Series</dd></div>
         <div><dt>Fortinet</dt><dd>FortiGate, FortiManager, FortiAnalyzer, SD-WAN, FortiSwitch, FortiAP</dd></div>
         <div><dt>Switching and wireless</dt><dd>Arista, Cisco and Nexus, Juniper, Aruba, Ruckus SmartZone, Mellanox, Ubiquiti</dd></div>
         <div><dt>Routing and cloud</dt><dd>BGP, OSPF, VXLAN/EVPN, QoS, LACP, IPsec VPN, cloud networking</dd></div>
         <div><dt>Operations</dt><dd>Zabbix, NetBox, ConnectWise, automation and scripting</dd></div>
-      </dl>
+      </dl></div>
+      </div>
     </section></div>
 
     <section class="wrap band" id="certifications">
