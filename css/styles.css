@@ -85,12 +85,7 @@ dd { color: var(--ink-2); }
 .skills div { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: 4px 48px; padding: 14px 0; border-top: 1px solid var(--line); }
 .skills dd { margin: 0; }
 
-/* home projects and contact */
-.about { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
-.about h3 { margin-top: 24px; }
-.about p { margin-top: 4px; max-width: 64ch; color: var(--ink-2); }
-figure img { background: #fff; border-radius: 8px; }
-figcaption { color: var(--ink-3); font-size: .9rem; margin-top: 10px; }
+/* contact */
 .contact > p:not(.cta) { color: var(--ink-2); margin-top: 12px; }
 .contact > .fine { margin-top: 40px; color: var(--ink-3); }
 
@@ -100,8 +95,6 @@ figcaption { color: var(--ink-3); font-size: .9rem; margin-top: 10px; }
   .tools { grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 12px; }
   .tools li { margin: 0; }
   .certs { grid-template-columns: repeat(2, 1fr); }
-  .about { grid-template-columns: minmax(0, 1fr); }
-  figure { max-width: 480px; }
 }
 @media (max-width: 760px) {
   .topbar-inner { flex-wrap: wrap; gap: 0 12px; padding-top: 8px; }
