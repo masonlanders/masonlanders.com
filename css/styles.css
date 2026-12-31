@@ -75,6 +75,13 @@ nav a { padding-block: 13px; }
 .links a { padding-block: 9px; color: var(--ink); text-decoration: underline; text-decoration-color: var(--champagne); text-underline-offset: 3px; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
+/* The tools section uses the Palo Alto palette (same orange as the tool sites); the rest of the page is black and gold. */
+#tools { --champagne: #fa582d; --hot: #c03a12; --card: #f1f0ed; }
+:root[data-theme="dark"] #tools { --hot: #ff7a52; --card: #1a1a1a; --line: rgba(255,255,255,.14); }
+:root[data-theme="dark"] #tools h2 span { background: none; color: #fa582d; }
+#tools .pill.solid { background: #fa582d; }
+#tools .pill.solid:hover { background: #ff7a52; }
+
 .why { max-width: 820px; margin: clamp(56px, 8vw, 96px) auto 0; text-align: center; }
 .why h3 { font-size: 1.15rem; color: var(--hot); }
 .why p { font-size: clamp(1.35rem, 2.6vw, 1.9rem); line-height: 1.36; letter-spacing: -.018em; font-weight: 600; margin-top: 12px; text-wrap: pretty; }
