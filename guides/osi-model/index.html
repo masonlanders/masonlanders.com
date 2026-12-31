@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Networking basics: the OSI model explained | Mason Landers</title>
+  <meta name="description" content="What the seven OSI layers do, what happens when you open a website, and how to use the layers to troubleshoot a network.">
+  <meta name="author" content="Mason Landers">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://masonlanders.com/guides/osi-model/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://masonlanders.com/guides/osi-model/">
+  <meta property="og:title" content="Networking basics: the OSI model explained">
+  <meta property="og:description" content="What the seven OSI layers do, what happens when you open a website, and how to use the layers to troubleshoot a network.">
+  <meta property="og:site_name" content="Mason Landers">
+  <meta property="og:image" content="https://masonlanders.com/img/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="no-referrer">
+  <script src="/js/theme.js?v=__BUILD__"></script>
+  <link rel="stylesheet" href="/css/styles.css?v=__BUILD__">
+  <link rel="icon" href="/favicon.ico?v=__BUILD__" sizes="48x48">
+  <link rel="icon" href="/img/icon.svg?v=__BUILD__" type="image/svg+xml" sizes="any">
+  <link rel="icon" href="/img/icon-192.png?v=__BUILD__" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Networking basics: the OSI model","description":"What the seven OSI layers do, what happens when you open a website, and how to use the layers to troubleshoot a network.","url":"https://masonlanders.com/guides/osi-model/","mainEntityOfPage":"https://masonlanders.com/guides/osi-model/","datePublished":"2026-12-31","dateModified":"2026-12-31","inLanguage":"en","image":"https://masonlanders.com/img/share.png","author":{"@type":"Person","@id":"https://masonlanders.com/#mason","name":"Mason Landers","url":"https://masonlanders.com/","jobTitle":"Network Security Engineer"},"publisher":{"@id":"https://masonlanders.com/#mason"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mason Landers","item":"https://masonlanders.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://masonlanders.com/guides/"},{"@type":"ListItem","position":3,"name":"Networking basics: the OSI model","item":"https://masonlanders.com/guides/osi-model/"}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar"><div class="bar-in">
+    <a class="brand" href="/"><svg viewBox="0 0 700 575" aria-hidden="true"><path d="M268 0H418L216 441H480C600 441 660 405 700 362C670 500 590 575 470 575H0Z"/><path d="M492 127C580 127 626 160 626 215C626 290 570 324 505 324H406Z"/></svg><span>Mason Landers</span></a>
+    <nav aria-label="Sections"><a href="/#tools">Tools</a><a href="/#about">About</a><a href="/guides/">Guides</a><a href="/#certifications">Certifications</a></nav>
+    <button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch color mode"><svg class="sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg><svg class="moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.5 5.5 0 0 1 6.4 2.5a5.5 5.5 0 1 0 7.1 7.1z"/></svg></button>
+  </div></header>
+  <main id="main" class="article">
+    <p class="crumb"><a href="/guides/">Guides</a></p>
+    <h1>Networking basics: the OSI model</h1>
+    <p class="by">By <a href="/">Mason Landers</a>, Network Security Engineer <time datetime="2026-12-31">December 31, 2026</time></p>
+    <article>
+<p class="lead">The OSI model splits networking into seven layers. Its real use is telling you where to look when something breaks.</p>
+<h2>The seven layers</h2>
+<p>Each layer does one job and relies on the one below it. Layer 1 is the cable or radio signal. Layer 7 is the app you're using. The grey text shows what a problem at that layer can look like.</p>
+<ol class="osi">
+<li><b>7</b><div><h3>Application</h3><p>What the user is trying to reach: HTTP, DNS, email.</p></div><span>One website won't load, but others do</span></li>
+<li><b>6</b><div><h3>Presentation</h3><p>How data is formatted and encoded.</p></div><span>Text or files arrive garbled</span></li>
+<li><b>5</b><div><h3>Session</h3><p>Starting, keeping and ending a conversation.</p></div><span>You keep getting logged out</span></li>
+<li><b>4</b><div><h3>Transport</h3><p>TCP and UDP, and their port numbers.</p></div><span>Ping works, but the port is closed</span></li>
+<li><b>3</b><div><h3>Network</h3><p>IP addresses and routing between networks.</p></div><span>You can reach your own subnet, but nothing else</span></li>
+<li><b>2</b><div><h3>Data link</h3><p>MAC addresses, switches and VLANs.</p></div><span>A device is in the wrong VLAN</span></li>
+<li><b>1</b><div><h3>Physical</h3><p>Cables, fiber, radio signals and ports.</p></div><span>No link light</span></li>
+</ol>
+<p>Real networks follow the TCP/IP model, which doesn't separate layers 5, 6 and 7 cleanly. TLS encryption, for example, doesn't fit neatly into any one of them. Day to day, most people think in layers 1 to 4 and call everything above that "layer 7".</p>
+<h2>What happens when you open a website</h2>
+<p>Your request goes down the layers on your computer, across the network, and back up the layers on the server.</p>
+<ol>
+<li>Your browser looks up the site's IP address using DNS.</li>
+<li>It opens a connection to that address, usually on port 443.</li>
+<li>Each piece of data gets the source and destination IP addresses, making a <strong>packet</strong>.</li>
+<li>The packet is wrapped in a <strong>frame</strong> with MAC addresses, to reach the next device on the local network. That's usually your router or firewall.</li>
+<li>The frame leaves as electrical, light or radio signals.</li>
+</ol>
+<p>Each router along the way removes the frame, checks the destination IP address and builds a new frame for the next hop. The MAC addresses change at every hop. The IP addresses stay the same, unless something performs NAT, as your home router does.</p>
+<h2>Troubleshoot from the bottom up</h2>
+<p>Say someone tells you "the internet is down". Work up the layers and stop at the first one that fails.</p>
+<div class="scroll"><table><thead><tr><th>Layer</th><th>Ask</th><th>Check</th></tr></thead><tbody>
+<tr><td>1</td><td>Is it connected?</td><td>Link light, cable, Wi-Fi signal</td></tr>
+<tr><td>2</td><td>Is it on the right network?</td><td>Switch port VLAN, and whether the gateway shows up in <code>arp -a</code></td></tr>
+<tr><td>3</td><td>Does it have an address and a way out?</td><td>IP address and gateway, then <code>ping</code> the gateway and <code>ping 1.1.1.1</code></td></tr>
+<tr><td>4</td><td>Is the port open?</td><td><code>nc -vz example.com 443</code>, or on Windows <code>Test-NetConnection example.com -Port 443</code></td></tr>
+<tr><td>7</td><td>Is it the name or the app?</td><td><code>nslookup example.com</code>, then try another site or browser</td></tr>
+</tbody></table></div>
+<p>Two shortcuts help:</p>
+<ul>
+<li><strong>If <code>ping 1.1.1.1</code> works but names don't,</strong> look at DNS first.</li>
+<li><strong>A failed ping doesn't prove something is down.</strong> Many firewalls block ping on purpose, so test the actual port too.</li>
+</ul>
+<h2>Where network equipment fits</h2>
+<ul>
+<li><strong>Switches</strong> work at layer 2. Many can also route, which is why you'll hear "layer 3 switch".</li>
+<li><strong>Wi-Fi access points</strong> cover layers 1 and 2: the radio signal, and getting devices onto the right VLAN.</li>
+<li><strong>Routers</strong> work at layer 3.</li>
+<li><strong>Traditional firewalls</strong> decide using layers 3 and 4: addresses and ports.</li>
+<li><strong>Next-generation firewalls</strong> also look at layer 7. They identify the application itself, whatever port it uses.</li>
+</ul>
+<p>That last difference matters. A rule that allows port 443 allows anything that can use port 443. A rule that allows one named application is much tighter.</p>
+<h2>What to learn next</h2>
+<p>Once the layers make sense, learn these in order: IP addresses and subnets, VLANs, routing, DNS, then firewall rules. Each one builds on the last.</p>
+<p>If you already manage a Palo Alto firewall, continue with <a href="/guides/audit-palo-alto-firewall/">how to audit its config</a>.</p>
+    </article>
+    <p class="next"><span>Next guide</span><a href="/guides/audit-palo-alto-firewall/">How to audit a Palo Alto firewall config</a></p>
+  </main>
+
+  <footer><p class="wrap">All tools are independent projects and are not affiliated with any company. This site has no analytics or tracking.</p></footer>
+</body>
+</html>

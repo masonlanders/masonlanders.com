@@ -9,6 +9,11 @@
 - [PAN-OS Config Audit](https://paloaudit.masonlanders.com/): Read-only audit of a Palo Alto firewall configuration.
 - [PAN-OS Red Team Check](https://paloredteam.masonlanders.com/): Tests from the network whether your own Palo Alto firewall blocks what it should.
 
+## Guides
+
+- [Networking basics: the OSI model](https://masonlanders.com/guides/osi-model/): What the seven OSI layers do, what happens when you open a website, and how to use the layers to troubleshoot a network.
+- [How to audit a Palo Alto firewall config](https://masonlanders.com/guides/audit-palo-alto-firewall/): A practical order for auditing a Palo Alto firewall: management access, vulnerabilities, internet-facing rules, logging, and what to fix first.
+
 ## Profiles
 
 - [LinkedIn](https://www.linkedin.com/in/mason-landers)

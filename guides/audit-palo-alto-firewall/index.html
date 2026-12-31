@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to audit a Palo Alto firewall config | Mason Landers</title>
+  <meta name="description" content="A practical order for auditing a Palo Alto firewall: management access, vulnerabilities, internet-facing rules, logging, and what to fix first.">
+  <meta name="author" content="Mason Landers">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="https://masonlanders.com/guides/audit-palo-alto-firewall/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://masonlanders.com/guides/audit-palo-alto-firewall/">
+  <meta property="og:title" content="How to audit a Palo Alto firewall config">
+  <meta property="og:description" content="A practical order for auditing a Palo Alto firewall: management access, vulnerabilities, internet-facing rules, logging, and what to fix first.">
+  <meta property="og:site_name" content="Mason Landers">
+  <meta property="og:image" content="https://masonlanders.com/img/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="no-referrer">
+  <script src="/js/theme.js?v=__BUILD__"></script>
+  <link rel="stylesheet" href="/css/styles.css?v=__BUILD__">
+  <link rel="icon" href="/favicon.ico?v=__BUILD__" sizes="48x48">
+  <link rel="icon" href="/img/icon.svg?v=__BUILD__" type="image/svg+xml" sizes="any">
+  <link rel="icon" href="/img/icon-192.png?v=__BUILD__" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"How to audit a Palo Alto firewall config","description":"A practical order for auditing a Palo Alto firewall: management access, vulnerabilities, internet-facing rules, logging, and what to fix first.","url":"https://masonlanders.com/guides/audit-palo-alto-firewall/","mainEntityOfPage":"https://masonlanders.com/guides/audit-palo-alto-firewall/","datePublished":"2026-12-31","dateModified":"2026-12-31","inLanguage":"en","image":"https://masonlanders.com/img/share.png","author":{"@type":"Person","@id":"https://masonlanders.com/#mason","name":"Mason Landers","url":"https://masonlanders.com/","jobTitle":"Network Security Engineer"},"publisher":{"@id":"https://masonlanders.com/#mason"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Mason Landers","item":"https://masonlanders.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://masonlanders.com/guides/"},{"@type":"ListItem","position":3,"name":"How to audit a Palo Alto firewall config","item":"https://masonlanders.com/guides/audit-palo-alto-firewall/"}]}]}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar"><div class="bar-in">
+    <a class="brand" href="/"><svg viewBox="0 0 700 575" aria-hidden="true"><path d="M268 0H418L216 441H480C600 441 660 405 700 362C670 500 590 575 470 575H0Z"/><path d="M492 127C580 127 626 160 626 215C626 290 570 324 505 324H406Z"/></svg><span>Mason Landers</span></a>
+    <nav aria-label="Sections"><a href="/#tools">Tools</a><a href="/#about">About</a><a href="/guides/">Guides</a><a href="/#certifications">Certifications</a></nav>
+    <button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch color mode"><svg class="sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.5M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1 1M11.6 11.6l1 1M3.4 12.6l1-1M11.6 4.4l1-1"/></svg><svg class="moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.5 5.5 0 0 1 6.4 2.5a5.5 5.5 0 1 0 7.1 7.1z"/></svg></button>
+  </div></header>
+  <main id="main" class="article">
+    <p class="crumb"><a href="/guides/">Guides</a></p>
+    <h1>How to audit a Palo&nbsp;Alto firewall config</h1>
+    <p class="by">By <a href="/">Mason Landers</a>, Network Security Engineer <time datetime="2026-12-31">December 31, 2026</time></p>
+    <article>
+<p class="lead">Firewall configs collect mistakes over time: a temporary rule that stayed, or a management page left open. This is a practical order for finding them, starting with what can hurt you most.</p>
+<p>Audit only firewalls you own or have written permission to review.</p>
+<h2>Before you start</h2>
+<ol>
+<li><strong>Export the running config.</strong> Go to <em>Device &gt; Setup &gt; Operations</em>, choose <em>Export named configuration snapshot</em> and pick <code>running-config.xml</code>.</li>
+<li><strong>Protect that file like a password.</strong> It holds password hashes, keys and your network layout. Don't email it, and delete it when you're done.</li>
+<li><strong>Write down the PAN-OS version and model</strong> from the Dashboard, including any hotfix, such as <code>-h7</code>.</li>
+</ol>
+<h2>1. Check who can reach management</h2>
+<p>If someone can reach the login page, they can attack it. Check this first.</p>
+<ul>
+<li><strong>Management port:</strong> under <em>Device &gt; Setup &gt; Interfaces &gt; Management</em>, permitted IP addresses should list only your admin networks. An empty list allows any address.</li>
+<li><strong>Other interfaces:</strong> under <em>Network &gt; Network Profiles &gt; Interface Mgmt</em>, make sure no profile allows HTTPS or SSH on an interface that faces the internet.</li>
+<li><strong>Clear-text access:</strong> turn off HTTP and Telnet everywhere.</li>
+<li><strong>Admin accounts:</strong> remove old ones, give each person their own, and require multi-factor authentication.</li>
+</ul>
+<h2>2. Check whether your version is vulnerable</h2>
+<p>Compare your exact version with Palo Alto's published security advisories. The hotfix number matters, because a fix is often in one hotfix and not the one before it. Some advisories also apply only if you use a certain feature, such as GlobalProtect.</p>
+<p>My <a href="https://paloalto.masonlanders.com/">PAN-OS Advisory Check</a> does this comparison in your browser.</p>
+<h2>3. Read the rules that face the internet</h2>
+<p>Go through every allow rule with your internet zone as the source, and look for:</p>
+<ul>
+<li><strong>"Any" in too many places.</strong> Any source is normal for a public service. Any destination, application or service is not.</li>
+<li><strong>Remote access services</strong> such as RDP, SSH or file sharing. Put these behind a VPN.</li>
+<li><strong>No named application.</strong> A rule that names only a port allows whatever uses that port.</li>
+<li><strong>No owner.</strong> If nobody can say what a rule is for, find out before you keep it.</li>
+</ul>
+<h2>4. Check the rest of the rulebase</h2>
+<ul>
+<li><strong>Security profiles:</strong> allow rules need them. Without them, the firewall lets the traffic through without checking it for threats.</li>
+<li><strong>Service:</strong> use <code>application-default</code> with named applications, so each app can use only its normal ports.</li>
+<li><strong>Shadowed rules:</strong> a broad rule higher up can stop a later one from ever matching. This is serious when the later rule was meant to block something.</li>
+<li><strong>Unused rules:</strong> check hit counts, but look at the dates too. A rule for a yearly job may look unused.</li>
+<li><strong>Default rules:</strong> the <code>interzone-default</code> rule should still deny traffic.</li>
+</ul>
+<h2>5. Make sure you can see what happened</h2>
+<ul>
+<li>Log at session end on your rules.</li>
+<li>Turn on logging for <code>interzone-default</code>. It's off by default, so dropped traffic leaves no record.</li>
+<li>Forward logs off the firewall, so they survive if it fails or is compromised.</li>
+</ul>
+<h2>6. Check updates and zone protection</h2>
+<ul>
+<li><strong>Updates:</strong> under <em>Device &gt; Dynamic Updates</em>, Applications and Threats needs a schedule, and the installed version should be recent.</li>
+<li><strong>Licenses:</strong> an expired subscription can leave a profile in place that no longer gets updates.</li>
+<li><strong>Zone protection:</strong> your internet zone should have a zone protection profile, to help with floods and scans.</li>
+</ul>
+<h2>What to fix first</h2>
+<div class="scroll"><table><thead><tr><th>Priority</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Today</td><td>Management open to the internet, rules that allow anything in, and vulnerabilities being actively exploited</td></tr>
+<tr><td>This week</td><td>Exposed remote access, clear-text management, other serious vulnerabilities, and missing profiles on inbound rules</td></tr>
+<tr><td>This month</td><td>Logging, update schedules, zone protection, and shadowed or port-only rules</td></tr>
+</tbody></table></div>
+<p>Save a named config snapshot first, change one thing at a time, and write a commit description. Take extra care with management access, because it's easy to lock yourself out.</p>
+<h2>Do it faster</h2>
+<p>I built two free, open source tools for this:</p>
+<ul>
+<li><a href="https://paloaudit.masonlanders.com/">PAN-OS Config Audit</a> reads the exported config, grades it and lists the steps to fix it. It runs on your own computer.</li>
+<li><a href="https://paloredteam.masonlanders.com/">PAN-OS Red Team Check</a> tests from the network whether the firewall really blocks what it should.</li>
+</ul>
+<p>Neither one can prove a firewall is secure. They catch common mistakes, so you can spend your time on what needs judgment.</p>
+    </article>
+    <p class="next"><span>Next guide</span><a href="/guides/osi-model/">Networking basics: the OSI model</a></p>
+  </main>
+
+  <footer><p class="wrap">All tools are independent projects and are not affiliated with any company. This site has no analytics or tracking.</p></footer>
+</body>
+</html>
